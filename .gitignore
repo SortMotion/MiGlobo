@@ -3,7 +3,7 @@
 .env.*
 !.env.example
 
-# Dependencias y builds (web/ tiene su propio .gitignore)
+# Dependencias y builds (app/ tiene su propio .gitignore)
 node_modules/
 
 # Supabase CLI
@@ -16,3 +16,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Borradores repartidos por integrante (cada quien sube su parte en su PR)
+/reparto/
