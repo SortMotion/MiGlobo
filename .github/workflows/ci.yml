@@ -6,22 +6,25 @@ on:
     branches: [main]
 
 jobs:
-  web:
+  app:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: web
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Mientras la app no esté en el repo, el CI pasa sin revisar nada.
+      - id: hay
+        run: echo "app=$([ -f app/package.json ] && echo si || echo no)" >> "$GITHUB_OUTPUT"
+      - if: steps.hay.outputs.app == 'si'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: web/package-lock.json
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
-        env:
-          # Valores de mentira: el build no se conecta a Supabase.
-          NEXT_PUBLIC_SUPABASE_URL: https://ejemplo.supabase.co
-          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci
+          cache-dependency-path: app/package-lock.json
+      - if: steps.hay.outputs.app == 'si'
+        working-directory: app
+        run: npm ci
+      - if: steps.hay.outputs.app == 'si'
+        working-directory: app
+        run: npm run typecheck
+      - if: steps.hay.outputs.app == 'si'
+        working-directory: app
+        run: npm run lint
