@@ -1,39 +1,58 @@
-# Demo y evaluación (objetivo 4)
+# Plan de evaluación (objetivo 4)
 
-## Guion de la demo (5–7 minutos)
+Meta: demostrar que MiGlobo facilita encontrar productos y vendedores dentro de CUCEI, y
+que es fácil de usar.
 
-Antes de presentar: correr otra vez [`supabase/seed.sql`](../supabase/seed.sql) para que los
-check-ins estén vigentes, y tener dos dispositivos: uno como **comprador**
-(`alumno@miglobo.test`) y otro como **vendedor** (`brownies@miglobo.test`). Contraseña `demo1234`.
+## Participantes
 
-1. **El problema (1 min).** “¿Cuántas veces quisieron un brownie o un frappé y no sabían quién vendía ni dónde estaba?”
-2. **Comprador · Inicio.** Mostrar “En el campus ahora”, buscar “brownie”, filtrar por categoría.
-3. **Comprador · Mapa.** Los puntos verdes con número; tocar el CID y ver quién está ahí y hasta qué hora.
-4. **Comprador · Producto.** Abrir el brownie → “Lo quiero” con 2 piezas y una nota → se descuenta el stock.
-5. **Vendedor · Apartados.** En el otro celular aparece el apartado al instante → **Aceptar**.
-6. **Comprador.** El apartado ya dice “Aceptado · Recógelo en CID (Biblioteca)”.
-7. **Vendedor · Mi tienda.** Hacer check-in en otro punto (“Módulo Beta, 1 hora”) → en el mapa del comprador se mueve.
-8. **Vendedor · Producto nuevo** con foto desde la galería, en vivo.
-9. **QR.** Mostrar el código de la tienda y escanearlo.
-10. **Cierre.** Qué se dejó fuera a propósito (pagos, verificación de alumnos) y qué sigue.
+5–8 estudiantes de CUCEI: al menos 2 que vendan algo en el campus y el resto compradores.
+Consentimiento por escrito; en el reporte se usan alias (Participante 1, 2…).
 
-Plan B si falla el internet de la escuela: llevar los celulares con datos móviles y un
-video corto grabado de este mismo guion.
+## Diseño
 
-## Prueba con compañeros
+Cada participante hace tres tareas sin ayuda, con la app cargada con los datos demo:
 
-Pedirle a 5–8 compañeros de CUCEI que, sin ayuda, hagan tres tareas en la app:
+| Tarea | Qué se mide |
+|---|---|
+| Encontrar quién vende algo de comer ahora mismo y dónde está | ¿Lo logró? · tiempo |
+| Apartar un producto | ¿Lo logró? · tiempo |
+| Abrir su propia tienda y subir un producto | ¿Lo logró? · tiempo |
 
-| Tarea | ¿Lo logró? | Tiempo |
+Antes de usar la app se les pregunta cómo resolverían la primera tarea hoy (grupos de
+WhatsApp, Instagram, preguntar) y cuánto creen que tardarían.
+
+## Métricas
+
+| Métrica | Cómo se mide | Resultado |
 |---|---|---|
-| Encontrar quién vende algo de comer ahora mismo y dónde está | | |
-| Apartar un producto | | |
-| Abrir su propia tienda y subir un producto | | |
+| Tareas completadas sin ayuda | Observación | |
+| Tiempo para encontrar a un vendedor | Cronómetro | |
+| Tiempo para abrir tienda y subir un producto | Cronómetro | |
+| Usabilidad (SUS, 0–100) | Cuestionario al final; >68 = aceptable | |
+| ¿Lo usarían? | Pregunta abierta | |
 
-Al final contestan el cuestionario **SUS** (System Usability Scale, 10 preguntas en escala
-1–5; más de 68 es aceptable) y dos preguntas abiertas:
+## Cuestionario SUS
+
+Las 10 preguntas estándar del System Usability Scale, en escala 1–5. Hay versiones en
+español validadas; citen la que usen en el reporte. Al final, dos preguntas abiertas:
 
 1. ¿Lo usarías para comprar en CUCEI? ¿Por qué?
 2. Si vendes algo, ¿lo usarías para vender? ¿Qué le falta?
 
-En el reporte se usan alias (Participante 1, 2…).
+## Guion de la demo (5–7 minutos)
+
+Antes de presentar: correr otra vez `supabase/seed.sql` para renovar los check-ins y tener
+dos celulares, uno como **comprador** (`alumno@miglobo.test`) y otro como **vendedor**
+(`brownies@miglobo.test`). Contraseña `demo1234`.
+
+1. **El problema.** “¿Cuántas veces quisieron un brownie y no sabían quién vendía ni dónde estaba?”
+2. **Inicio.** “En el campus ahora”, buscar “brownie”, filtrar por categoría.
+3. **Mapa.** Tocar el CID y ver quién está ahí y hasta qué hora.
+4. **Apartar** 2 brownies con una nota → baja el stock.
+5. **Vendedor.** Le llega el apartado al instante → Aceptar.
+6. **Comprador.** Ve “Aceptado · Recógelo en CID”.
+7. **Check-in** del vendedor en otro punto → se mueve en el mapa.
+8. **QR** de la tienda.
+9. **Cierre:** qué se dejó fuera a propósito y qué sigue.
+
+Plan B: datos móviles y un video corto grabado del mismo guion.

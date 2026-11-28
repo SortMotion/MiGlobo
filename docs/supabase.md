@@ -1,53 +1,67 @@
 # Configurar Supabase
 
-Lo hace **una sola persona** del equipo. Los demás solo necesitan la URL y la
-*publishable key*. Se puede usar el proyecto que ya teníamos: la migración borra las
-tablas viejas (WhatsApp/n8n) y crea las nuevas.
+Lo hace **una sola persona**. Después invita al resto del equipo.
+Se puede seguir usando el proyecto que ya teníamos.
 
-## 1. Proyecto
+## 1. Crear el proyecto
 
-1. Entra a [supabase.com](https://supabase.com) → **New project** (o abre el que ya existe).
-2. Invita al equipo: **Organization settings → Members**.
+1. Entra a https://supabase.com/dashboard y crea un proyecto (región: la más cercana, p. ej. `us-east`),
+   o abre el que ya existe.
+2. **Organization → Team → Invite**: agrega a los demás integrantes.
 
-## 2. Correr la migración
+## 2. Crear las tablas
 
-La migración llega con el issue *Esquema de Supabase* (Andy).
+**Opción fácil: SQL Editor.** Pega en *SQL Editor* y ejecuta:
 
-1. **SQL Editor → New query.**
-2. Pega todo [`supabase/migrations/20261128000000_mercado_cucei.sql`](../supabase/migrations/20261128000000_mercado_cucei.sql) y dale **Run**.
-3. En **Table Editor** deben aparecer `perfiles`, `tiendas`, `productos`, `apartados` y `favoritos`,
-   y en **Storage** el bucket `fotos`.
+1. `supabase/migrations/20261128000000_mercado_cucei.sql`
 
-> ⚠️ Borra las tablas viejas (`negocios`, `pedidos`, `mensajes`…) con sus datos. Las cuentas
-> de usuario se conservan.
+> Si el proyecto tenía el esquema anterior (WhatsApp/n8n), esta migración **borra esas
+> tablas con sus datos** y crea las nuevas. Las cuentas de usuario se conservan.
 
-## 3. Datos demo
+**Opción CLI** (útil cuando haya más migraciones):
 
-1. Abre [`supabase/seed.sql`](../supabase/seed.sql). Si quieren probar el botón de WhatsApp,
-   cambia `v_whatsapp text := null;` por el número de alguien del equipo, por ejemplo
-   `v_whatsapp text := '523312345678';`.
-2. Pégalo en otra query del SQL Editor y dale **Run**.
-3. Crea 7 tiendas con 25 productos y una cuenta de comprador. Contraseña de todas: `demo1234`.
-   Se puede volver a correr cuando quieran dejar la demo como nueva (por ejemplo, para
-   renovar los check-ins, que duran unas horas).
+```bash
+npx supabase init
+```
 
-## 4. Desactivar la confirmación de correo
+```bash
+npx supabase link --project-ref TU_PROJECT_REF
+```
 
-**Authentication → Sign In / Providers → Email** → apaga **Confirm email**. Así, quien se
-registra entra directo sin tener que abrir su correo.
+```bash
+npx supabase db push
+```
 
-## 5. Llaves para la app
+> **Regla de oro:** una migración que ya se corrió **no se edita**. Si hay que cambiar algo,
+> se crea un archivo nuevo con fecha más reciente, p. ej. `20261201120000_resenas.sql`.
 
-**Project Settings → API Keys**:
+## 3. Llaves
 
-- **Project URL** → `EXPO_PUBLIC_SUPABASE_URL`
-- **Publishable key** (`sb_publishable_…`) → `EXPO_PUBLIC_SUPABASE_KEY`
+*Project Settings → API Keys*:
 
-Van en `app/.env.local` (copia `app/.env.example`). La **secret key nunca** va en la app ni
-en el repo. Compártanlas por un canal privado.
+| Llave | Dónde va |
+|---|---|
+| Project URL | `app/.env.local` → `EXPO_PUBLIC_SUPABASE_URL` |
+| Publishable key (`sb_publishable_…`) | `app/.env.local` → `EXPO_PUBLIC_SUPABASE_KEY` |
+| Secret key (`sb_secret_…`) | **No se usa.** Nunca en git ni en la app |
 
-## Cambios a la base de datos
+Compártanlas por un canal privado, no en el repo ni en issues.
 
-Si alguien necesita cambiar el esquema, hace **un archivo nuevo** en `supabase/migrations/`
-con fecha en el nombre (`20261201000000_resenas.sql`) y lo corre en el SQL Editor. No se
-edita una migración que ya se aplicó.
+## 4. Login
+
+*Authentication → Sign In / Providers → Email*:
+
+- Desactiven **Confirm email** para poder crear cuentas sin revisar el correo (para la demo
+  también conviene dejarlo así).
+
+## 5. Datos de prueba
+
+Corre `supabase/seed.sql` en el SQL Editor. Crea 7 tiendas, ~25 productos y cuentas demo
+(contraseña `demo1234`). Si quieren probar el botón de WhatsApp, antes de correrlo cambien
+`v_whatsapp text := null;` por el número de alguien del equipo. Se puede volver a correr
+para renovar los check-ins antes de la demo.
+
+## 6. Fotos
+
+La migración crea el bucket público **`fotos`** en *Storage*. Cada usuario sube a su propia
+carpeta (`<id del usuario>/archivo.jpg`) y nadie puede borrar fotos de otro.

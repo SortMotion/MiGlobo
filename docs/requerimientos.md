@@ -1,73 +1,92 @@
 # Requerimientos
 
+Versión inicial, basada en el planteamiento. **Tarea del objetivo 1:** validarla con
+entrevistas a 3–5 emprendedores y 3–5 compradores de CUCEI (guía abajo) y ajustar prioridades.
+
 Prioridad: **M** = mínimo para la demo · **D** = deseable · **F** = futuro.
-Estado: ⬜ pendiente · ✅ hecho (se actualiza conforme entren los PRs).
 
-## Cuentas
+## Funcionales
 
-| ID | Requerimiento | Prioridad | Estado |
-|---|---|---|---|
-| RF-01 | Crear cuenta con nombre, carrera (opcional), correo y contraseña | M | ⬜ |
-| RF-02 | Entrar y salir de la cuenta; la sesión se queda guardada en el celular | M | ⬜ |
-| RF-03 | Se puede ver el catálogo y el mapa sin cuenta; para apartar o vender sí se pide | M | ⬜ |
+### Cuenta
+| ID | Como… | quiero… | Prioridad | Estado |
+|---|---|---|---|---|
+| RF-01 | alumno | crear cuenta con mi nombre, carrera, correo y contraseña | M | ⬜ |
+| RF-02 | alumno | entrar y que la sesión se quede guardada en mi celular | M | ⬜ |
+| RF-03 | visitante | ver el catálogo y el mapa sin tener cuenta | M | ⬜ |
 
-## Tiendas (vendedor)
+### Tienda
+| ID | Como… | quiero… | Prioridad | Estado |
+|---|---|---|---|---|
+| RF-10 | vendedor | abrir mi tienda con nombre, descripción, categoría y foto | M | ⬜ |
+| RF-11 | vendedor | poner mi WhatsApp, Instagram, horario y formas de pago | M | ⬜ |
+| RF-12 | vendedor | indicar en qué punto del campus suelo estar | M | ⬜ |
+| RF-13 | vendedor | hacer **check-in** (“Estoy aquí”) en un punto del plano por unas horas | M | ⬜ |
+| RF-14 | vendedor | avisar que ya me fui | M | ⬜ |
+| RF-15 | vendedor | tener un código QR de mi tienda para pegar en mi puesto | D | ⬜ |
+| RF-16 | vendedor | ver cuántas visitas tuvo mi tienda y mis productos | F | ⬜ |
 
-| ID | Requerimiento | Prioridad | Estado |
-|---|---|---|---|
-| RF-10 | Abrir una tienda: nombre, descripción, categoría, foto/logo | M | ⬜ |
-| RF-11 | WhatsApp, Instagram, horario y formas de pago (efectivo, transferencia, tarjeta) | M | ⬜ |
-| RF-12 | Punto habitual del campus (“suelo estar en…”) | M | ⬜ |
-| RF-13 | **Check-in “Estoy aquí”:** punto del plano, duración (1–5 h) y una pista. Se vence solo | M | ⬜ |
-| RF-14 | Botón “Ya me fui” | M | ⬜ |
-| RF-15 | Código QR de la tienda para imprimir o compartir | D | ⬜ |
-| RF-16 | Estadísticas: visitas, productos más vistos | F | ⬜ |
+### Productos
+| ID | Como… | quiero… | Prioridad | Estado |
+|---|---|---|---|---|
+| RF-20 | vendedor | dar de alta productos con foto, precio, categoría y descripción | M | ⬜ |
+| RF-21 | vendedor | llevar las piezas disponibles y que bajen solas al apartar | M | ⬜ |
+| RF-22 | vendedor | marcar un producto como agotado con un toque | M | ⬜ |
+| RF-23 | vendedor | ofrecer productos por encargo con fecha de entrega | F | ⬜ |
 
-## Productos
+### Comprar
+| ID | Como… | quiero… | Prioridad | Estado |
+|---|---|---|---|---|
+| RF-30 | comprador | buscar productos y filtrarlos por categoría | M | ⬜ |
+| RF-31 | comprador | ver quién está en el campus ahora y filtrar “disponible ahora” | M | ⬜ |
+| RF-32 | comprador | ver la página de una tienda: productos, dónde está, horario y pagos | M | ⬜ |
+| RF-33 | comprador | escribirle al vendedor por WhatsApp con un mensaje ya escrito | M | ⬜ |
+| RF-34 | comprador | **apartar** un producto con cantidad y nota | M | ⬜ |
+| RF-35 | comprador | seguir tiendas y ver solo las que sigo | D | ⬜ |
+| RF-36 | comprador | calificar una tienda y dejar una reseña | F | ⬜ |
 
-| ID | Requerimiento | Prioridad | Estado |
-|---|---|---|---|
-| RF-20 | Agregar, editar y borrar productos con foto, precio, categoría y descripción | M | ⬜ |
-| RF-21 | Control de piezas opcional; baja solo al apartar y regresa si se cancela | M | ⬜ |
-| RF-22 | Marcar disponible / agotado con un toque | M | ⬜ |
-| RF-23 | Productos por encargo con fecha de entrega | F | ⬜ |
+### Mapa del campus
+| ID | Como… | quiero… | Prioridad | Estado |
+|---|---|---|---|---|
+| RF-40 | comprador | ver un plano de CUCEI con los puntos de venta | M | ⬜ |
+| RF-41 | comprador | ver cuántos vendedores hay en cada punto y quiénes son | M | ⬜ |
+| RF-42 | comprador | ver también dónde suelen estar los vendedores | D | ⬜ |
+| RF-43 | comprador | ver en la tienda un mini-mapa con su ubicación | M | ⬜ |
 
-## Comprar
-
-| ID | Requerimiento | Prioridad | Estado |
-|---|---|---|---|
-| RF-30 | Catálogo con búsqueda (sin importar acentos) y filtro por categoría | M | ⬜ |
-| RF-31 | Fila “En el campus ahora” y filtro “Disponible ahora” | M | ⬜ |
-| RF-32 | Página de la tienda: datos, dónde está, horario, pagos, productos | M | ⬜ |
-| RF-33 | Botón de WhatsApp con mensaje ya escrito (“Vi tu brownie en MiGlobo…”) | M | ⬜ |
-| RF-34 | **Apartar** (“Lo quiero”) con cantidad y nota | M | ⬜ |
-| RF-35 | Seguir tiendas y filtrar “Tiendas que sigo” | D | ⬜ |
-| RF-36 | Reseñas y calificación de tiendas | F | ⬜ |
-
-## Mapa
-
-| ID | Requerimiento | Prioridad | Estado |
-|---|---|---|---|
-| RF-40 | Plano de CUCEI con edificios reales y 16 puntos de venta | M | ⬜ |
-| RF-41 | Cada punto muestra cuántos vendedores hay ahora; al tocarlo, la lista | M | ⬜ |
-| RF-42 | Ver también dónde suelen estar (puntos habituales) | D | ⬜ |
-| RF-43 | En la página de cada tienda, mini-mapa con su punto | M | ⬜ |
-
-## Apartados
-
-| ID | Requerimiento | Prioridad | Estado |
-|---|---|---|---|
-| RF-50 | El comprador ve sus apartados y su estado; puede cancelar | M | ⬜ |
-| RF-51 | El vendedor acepta, rechaza y marca como entregado | M | ⬜ |
-| RF-52 | La lista se actualiza sola (tiempo real) | D | ⬜ |
-| RF-53 | Notificación push al vendedor cuando le apartan | F | ⬜ |
+### Apartados
+| ID | Como… | quiero… | Prioridad | Estado |
+|---|---|---|---|---|
+| RF-50 | comprador | ver mis apartados, su estado y poder cancelarlos | M | ⬜ |
+| RF-51 | vendedor | aceptar, rechazar y marcar como entregado un apartado | M | ⬜ |
+| RF-52 | vendedor | que la lista de apartados se actualice sola | D | ⬜ |
+| RF-53 | vendedor | recibir una notificación cuando me apartan algo | F | ⬜ |
 
 ## No funcionales
 
 | ID | Requerimiento |
 |---|---|
-| RNF-01 | Una sola base de código para Android, iPhone y web (Expo) |
-| RNF-02 | Cada usuario solo puede modificar su tienda, sus productos y sus apartados (RLS en Supabase) |
-| RNF-03 | Se usa cómodamente en celular; en compu el contenido se centra a 720 px |
-| RNF-04 | Fotos públicas en Supabase Storage; cada usuario sube solo a su carpeta |
-| RNF-05 | Sin llaves secretas en la app: solo la *publishable key* de Supabase |
+| RNF-01 | Una sola base de código para Android, iPhone y web (Expo). |
+| RNF-02 | Cada usuario solo puede modificar su tienda, sus productos y sus apartados (RLS en todas las tablas). |
+| RNF-03 | Un vendedor nuevo abre su tienda y sube su primer producto en menos de 5 minutos. |
+| RNF-04 | Costo $0 en la etapa escolar (planes gratis de Supabase y Expo). |
+| RNF-05 | Las fotos se guardan en Supabase Storage; cada usuario solo sube a su carpeta. |
+| RNF-06 | Ninguna llave secreta en el repositorio ni en la app (solo la *publishable key*). |
+
+## Guía de entrevista (objetivo 1)
+
+**A emprendedores:**
+
+1. ¿Qué vendes en CUCEI? ¿Cuántas ventas haces a la semana?
+2. ¿Cómo se enteran tus compradores de que vendes y de dónde estás?
+3. ¿En qué puntos del campus vendes? ¿Cambia según el día?
+4. ¿Cuántas veces a la semana te preguntan “¿dónde estás?” o “¿todavía tienes?”
+5. ¿Te ha pasado que alguien te busca y no te encuentra?
+6. ¿Usarías una app para esto? ¿Qué te haría dejar de usarla?
+
+**A compradores:**
+
+1. ¿Qué sueles comprar a otros alumnos en el campus?
+2. ¿Cómo te enteras de quién vende qué?
+3. ¿Te ha pasado no encontrar al vendedor o llegar cuando ya se acabó?
+4. ¿Qué te gustaría ver antes de ir a buscar a alguien?
+
+Guarden las respuestas resumidas en `docs/entrevistas/` (sin datos personales).

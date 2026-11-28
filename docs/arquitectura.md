@@ -1,84 +1,89 @@
 # Arquitectura
 
+```mermaid
+flowchart LR
+    C[Comprador] -- usa --> APP["App MiGlobo<br/>Expo: Android, iPhone, web"]
+    V[Vendedor] -- usa --> APP
+    APP -- "lee/escribe (RLS)" --> DB[(Supabase<br/>Postgres)]
+    APP -- "rpc apartar" --> DB
+    APP -- fotos --> ST[Supabase Storage]
+    DB -- tiempo real --> APP
+    APP -- "botón wa.me" --> WA[WhatsApp]
+    OSM[OpenStreetMap] -- "generar-plano.mjs" --> PLANO["Plano de CUCEI<br/>(SVG en la app)"]
+    PLANO --> APP
 ```
- Celular (Expo Go / APK)  ─┐
-                           ├──►  Supabase
- Navegador (versión web)  ─┘     ├─ Auth        cuentas con correo y contraseña
-                                 ├─ Postgres    tiendas, productos, apartados… (con RLS)
-                                 ├─ Storage     bucket "fotos"
-                                 └─ Realtime    la lista de apartados se actualiza sola
+
+## Piezas
+
+| Pieza | Responsabilidad | Por qué esta opción |
+|---|---|---|
+| **Expo (app/)** | Todas las pantallas: catálogo, mapa, apartados y tienda del vendedor. Expo Router para la navegación. | Un solo código para Android, iPhone y web; se prueba en el celular con Expo Go sin publicar en tiendas. |
+| **Supabase** | Postgres, login (correo + contraseña), Storage para fotos y tiempo real para los apartados. | Plan gratis, RLS para que cada quien modifique solo lo suyo, cliente oficial para React Native. |
+| **Plano de CUCEI** | Dibujo del campus con los edificios reales y 16 puntos de venta. | Sale de OpenStreetMap (licencia libre); no necesita llaves de Google Maps y se ve igual en web y celular. |
+| **WhatsApp** | Contacto directo con el vendedor (enlace `wa.me` con mensaje ya escrito). | Todos lo usan; no hace falta construir un chat propio. |
+
+## Decisiones importantes
+
+1. **La lógica delicada vive en Postgres.** Apartar revisa y descuenta las piezas en una sola
+   función (`apartar`), y si el apartado se cancela un trigger las regresa. Así dos personas
+   no pueden apartar la última pieza al mismo tiempo.
+2. **Seguridad con RLS.** La app usa solo la *publishable key*; Postgres decide qué puede ver
+   y cambiar cada usuario. No hay servidor propio ni llave secreta en la app.
+3. **Una tienda por usuario** por ahora (`owner_id` único). Cualquiera puede comprar.
+4. **No se cobra en la app.** El comprador aparta y paga en persona; la tienda dice qué
+   formas de pago acepta.
+5. **Ubicación por puntos, no por GPS.** El vendedor elige un punto del plano y por cuánto
+   tiempo (`en_campus_hasta`). Al pasar la hora deja de aparecer solo, sin procesos extra.
+6. **Registro abierto.** Para la entrega escolar no se verifica el correo institucional.
+
+## Modelo de datos
+
+```mermaid
+erDiagram
+    perfiles ||--o| tiendas : "abre"
+    tiendas ||--o{ productos : vende
+    perfiles ||--o{ apartados : "aparta"
+    productos ||--o{ apartados : ""
+    tiendas ||--o{ apartados : recibe
+    perfiles ||--o{ favoritos : sigue
+    tiendas ||--o{ favoritos : ""
 ```
-
-No hay servidor propio: la app habla directo con Supabase usando la *publishable key*, y
-la seguridad la ponen las políticas RLS de la base de datos.
-
-## La app (`app/`)
-
-Expo SDK 58 + Expo Router. Las rutas son archivos dentro de `app/src/app/`:
-
-| Ruta | Pantalla |
-|---|---|
-| `(tabs)/index.tsx` | **Inicio:** búsqueda, categorías, “En el campus ahora”, catálogo |
-| `(tabs)/mapa.tsx` | **Mapa:** plano de CUCEI con quién está en cada punto |
-| `(tabs)/apartados.tsx` | **Apartados:** lo que aparté / pedidos de mi tienda |
-| `(tabs)/mi-tienda.tsx` | **Mi tienda:** check-in, productos, cuenta |
-| `tienda/[id].tsx` | Página pública de una tienda |
-| `tienda/editar.tsx` | Crear o editar mi tienda |
-| `producto/[id].tsx` | Detalle de producto y apartar |
-| `producto/editar.tsx` | Crear o editar producto |
-| `login.tsx` | Entrar / crear cuenta |
-| `qr.tsx` | Código QR de mi tienda |
-
-Código de apoyo:
-
-| Archivo | Qué hace |
-|---|---|
-| `src/lib/supabase.ts` | Cliente de Supabase (sesión guardada con AsyncStorage) |
-| `src/lib/sesion.tsx` | Contexto con la sesión, el perfil y la tienda del usuario |
-| `src/lib/fotos.ts` | Elegir foto de la galería y subirla a Storage |
-| `src/components/plano-campus.tsx` | Dibuja el plano (SVG) y los puntos |
-| `src/data/plano-cucei.ts` | Edificios y puntos del campus (generado, no editar a mano) |
-
-## El plano de CUCEI
-
-Los edificios salen de [OpenStreetMap](https://www.openstreetmap.org) (© colaboradores,
-licencia ODbL). `app/scripts/generar-plano.mjs` descarga el contorno del campus y sus
-edificios, los convierte a coordenadas de pantalla y escribe `src/data/plano-cucei.ts`.
-Ahí mismo se definen los **16 puntos de venta**: CID, Comedor S2, Café La Flor de Córdoba,
-módulos Alfa, Beta, Gamma, D, L, Q, T y X, jardines de las Matemáticas y de los Químicos,
-Letras CUCEI, Auditorio Matute Remus y Lonaria del Y.
-
-Para agregar o quitar puntos: editar la lista `PUNTOS` del script y correr `npm run plano`
-dentro de `app/`. Se dibuja con `react-native-svg`, así que funciona igual en web y en el
-celular, sin llaves de Google Maps.
-
-## Base de datos
-
-Migración: [`supabase/migrations/20261128000000_mercado_cucei.sql`](../supabase/migrations/20261128000000_mercado_cucei.sql).
 
 | Tabla | Qué guarda |
 |---|---|
-| `perfiles` | Nombre y carrera de cada usuario. Se crea sola al registrarse (trigger) |
-| `tiendas` | Una por usuario. Datos, punto habitual y **check-in** (`punto_actual`, `en_campus_hasta`, `nota_ubicacion`) |
-| `productos` | Productos de cada tienda; `stock` null = sin control de piezas |
-| `apartados` | Comprador, producto, cantidad, nota y estado (`pendiente → aceptado → entregado` o `cancelado`) |
+| `perfiles` | Nombre y carrera de cada usuario; se crea sola al registrarse |
+| `tiendas` | Datos de la tienda, punto habitual y check-in (`punto_actual`, `en_campus_hasta`, `nota_ubicacion`) |
+| `productos` | Productos con precio, foto y piezas (`stock` vacío = sin control) |
+| `apartados` | Quién apartó qué, cuántas piezas y su estado: pendiente → aceptado → entregado, o cancelado |
 | `favoritos` | Tiendas que sigue cada usuario |
 
-Funciones:
+Detalle de columnas: `supabase/migrations/20261128000000_mercado_cucei.sql`.
 
-- `apartar(producto, cantidad, nota)`: revisa que haya piezas, las descuenta y crea el apartado.
-- Trigger `al_cancelar`: si un apartado se cancela, las piezas regresan al stock.
-- `contar_seguidores(tienda)`: número de seguidores sin exponer quién sigue a quién.
+## Estructura de `app/src`
 
-Una tienda “está en el campus” mientras `en_campus_hasta > now()`; no hace falta ningún
-proceso que la apague.
-
-### Seguridad (RLS)
-
-| Tabla | Leer | Escribir |
-|---|---|---|
-| `tiendas`, `productos` | Todos | Solo el dueño |
-| `perfiles` | Todos | Cada quien el suyo |
-| `apartados` | El comprador y el vendedor | Crear con `apartar()`; cambiar estado: comprador o vendedor |
-| `favoritos` | Cada quien los suyos | Cada quien los suyos |
-| Storage `fotos` | Todos | Cada quien en su carpeta `<user id>/` |
+```
+app/                    Rutas (cada archivo es una pantalla)
+  _layout.tsx           Navegación y sesión
+  (tabs)/
+    index.tsx           Inicio: búsqueda, categorías, "En el campus ahora"
+    mapa.tsx            Plano de CUCEI con quién está en cada punto
+    apartados.tsx       Lo que aparté / pedidos de mi tienda
+    mi-tienda.tsx       Check-in, mis productos, mi cuenta
+  tienda/[id].tsx       Página pública de una tienda
+  tienda/editar.tsx     Abrir o editar mi tienda
+  producto/[id].tsx     Detalle de producto y apartar
+  producto/editar.tsx   Crear o editar producto
+  login.tsx             Entrar / crear cuenta
+  qr.tsx                Código QR de mi tienda
+components/
+  ui.tsx                Botones, campos, chips, tarjetas
+  tarjetas.tsx          Tarjeta de producto y de tienda
+  plano-campus.tsx      Dibuja el plano y los puntos
+data/
+  plano-cucei.ts        Edificios y puntos (generado por scripts/generar-plano.mjs)
+lib/
+  supabase.ts           Cliente de Supabase
+  sesion.tsx            Quién es el usuario y cuál es su tienda
+  fotos.ts              Elegir y subir fotos
+  tipos.ts              Tipos de las tablas
+```
