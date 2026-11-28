@@ -1,94 +1,73 @@
 # Requerimientos
 
-Versión inicial, basada en el planteamiento. **Tarea del objetivo 1:** validarla con
-entrevistas a 3–5 emprendedores (guía abajo) y ajustar prioridades.
-
 Prioridad: **M** = mínimo para la demo · **D** = deseable · **F** = futuro.
+Estado: ⬜ pendiente · ✅ hecho (se actualiza conforme entren los PRs).
 
-## Funcionales
+## Cuentas
 
-### Cuenta y negocio
-| ID | Como… | quiero… | Prioridad | Estado |
-|---|---|---|---|---|
-| RF-01 | vendedor | crear cuenta e iniciar sesión | M | ✅ base |
-| RF-02 | vendedor | registrar mi negocio con nombre, liga pública y WhatsApp | M | ✅ base |
-| RF-03 | vendedor | editar los datos de mi negocio y conectar mi número de WhatsApp | M | ⬜ |
+| ID | Requerimiento | Prioridad | Estado |
+|---|---|---|---|
+| RF-01 | Crear cuenta con nombre, carrera (opcional), correo y contraseña | M | ⬜ |
+| RF-02 | Entrar y salir de la cuenta; la sesión se queda guardada en el celular | M | ⬜ |
+| RF-03 | Se puede ver el catálogo y el mapa sin cuenta; para apartar o vender sí se pide | M | ⬜ |
 
-### Productos
-| ID | Como… | quiero… | Prioridad | Estado |
-|---|---|---|---|---|
-| RF-10 | vendedor | dar de alta productos con precio | M | ✅ base |
-| RF-11 | vendedor | editar, ocultar y poner foto a un producto | D | ⬜ |
+## Tiendas (vendedor)
 
-### Mensajes
-| ID | Como… | quiero… | Prioridad | Estado |
-|---|---|---|---|---|
-| RF-20 | vendedor | ver en el panel los mensajes que llegan por WhatsApp | M | ✅ base (falta n8n) |
-| RF-21 | vendedor | ver los mensajes agrupados por cliente (conversación) | M | ⬜ |
-| RF-22 | vendedor | responder desde el panel | D | ⬜ |
-| RF-23 | vendedor | que la IA responda sola preguntas frecuentes (precio, disponibilidad) | D | ⬜ |
-| RF-24 | vendedor | conectar Instagram y Facebook | F | ⬜ |
+| ID | Requerimiento | Prioridad | Estado |
+|---|---|---|---|
+| RF-10 | Abrir una tienda: nombre, descripción, categoría, foto/logo | M | ⬜ |
+| RF-11 | WhatsApp, Instagram, horario y formas de pago (efectivo, transferencia, tarjeta) | M | ⬜ |
+| RF-12 | Punto habitual del campus (“suelo estar en…”) | M | ⬜ |
+| RF-13 | **Check-in “Estoy aquí”:** punto del plano, duración (1–5 h) y una pista. Se vence solo | M | ⬜ |
+| RF-14 | Botón “Ya me fui” | M | ⬜ |
+| RF-15 | Código QR de la tienda para imprimir o compartir | D | ⬜ |
+| RF-16 | Estadísticas: visitas, productos más vistos | F | ⬜ |
 
-### Pedidos
-| ID | Como… | quiero… | Prioridad | Estado |
-|---|---|---|---|---|
-| RF-30 | vendedor | que la IA registre un pedido cuando un cliente pide algo | M | ✅ SQL (falta n8n) |
-| RF-31 | vendedor | ver mis pedidos con estado, total, pagado y lo que falta | M | ✅ base |
-| RF-32 | vendedor | avanzar el estado (pendiente → confirmado → listo → entregado) | M | ✅ base |
-| RF-33 | vendedor | crear, corregir o cancelar un pedido a mano | M | ⬜ |
-| RF-34 | vendedor | ver de qué mensaje salió un pedido de la IA | D | ⬜ |
-| RF-35 | vendedor | filtrar y buscar pedidos por estado, cliente y fecha | D | ⬜ |
-| RF-36 | vendedor | exportar mis pedidos a CSV | D | ⬜ |
+## Productos
 
-### Anticipos
-| ID | Como… | quiero… | Prioridad | Estado |
-|---|---|---|---|---|
-| RF-40 | vendedor | registrar un anticipo o pago de un pedido | M | ⬜ |
-| RF-41 | vendedor | subir la foto del comprobante | D | ⬜ |
-| RF-42 | vendedor | marcar un pago como verificado | M | ⬜ |
+| ID | Requerimiento | Prioridad | Estado |
+|---|---|---|---|
+| RF-20 | Agregar, editar y borrar productos con foto, precio, categoría y descripción | M | ⬜ |
+| RF-21 | Control de piezas opcional; baja solo al apartar y regresa si se cancela | M | ⬜ |
+| RF-22 | Marcar disponible / agotado con un toque | M | ⬜ |
+| RF-23 | Productos por encargo con fecha de entrega | F | ⬜ |
 
-### Entregas
-| ID | Como… | quiero… | Prioridad | Estado |
-|---|---|---|---|---|
-| RF-50 | vendedor | programar lugar y hora de entrega de un pedido | M | ⬜ (la IA ya puede crearla) |
-| RF-51 | vendedor | ver las entregas del día | M | ✅ base |
-| RF-52 | vendedor | marcar una entrega como realizada | M | ⬜ |
-| RF-53 | comprador | recibir recordatorio por WhatsApp el día de la entrega | D | ⬜ |
+## Comprar
 
-### Clientes
-| ID | Como… | quiero… | Prioridad | Estado |
-|---|---|---|---|---|
-| RF-70 | vendedor | ver a mis clientes con sus pedidos y lo que me deben | D | ⬜ |
+| ID | Requerimiento | Prioridad | Estado |
+|---|---|---|---|
+| RF-30 | Catálogo con búsqueda (sin importar acentos) y filtro por categoría | M | ⬜ |
+| RF-31 | Fila “En el campus ahora” y filtro “Disponible ahora” | M | ⬜ |
+| RF-32 | Página de la tienda: datos, dónde está, horario, pagos, productos | M | ⬜ |
+| RF-33 | Botón de WhatsApp con mensaje ya escrito (“Vi tu brownie en MiGlobo…”) | M | ⬜ |
+| RF-34 | **Apartar** (“Lo quiero”) con cantidad y nota | M | ⬜ |
+| RF-35 | Seguir tiendas y filtrar “Tiendas que sigo” | D | ⬜ |
+| RF-36 | Reseñas y calificación de tiendas | F | ⬜ |
 
-### Reportes
-| ID | Como… | quiero… | Prioridad | Estado |
-|---|---|---|---|---|
-| RF-80 | vendedor | ver cuánto vendí, cobré y me deben en la semana | D | ⬜ |
+## Mapa
 
-### Página pública
-| ID | Como… | quiero… | Prioridad | Estado |
-|---|---|---|---|---|
-| RF-60 | comprador | ver los productos de una tienda y escribirle por WhatsApp | M | ✅ base |
+| ID | Requerimiento | Prioridad | Estado |
+|---|---|---|---|
+| RF-40 | Plano de CUCEI con edificios reales y 16 puntos de venta | M | ⬜ |
+| RF-41 | Cada punto muestra cuántos vendedores hay ahora; al tocarlo, la lista | M | ⬜ |
+| RF-42 | Ver también dónde suelen estar (puntos habituales) | D | ⬜ |
+| RF-43 | En la página de cada tienda, mini-mapa con su punto | M | ⬜ |
+
+## Apartados
+
+| ID | Requerimiento | Prioridad | Estado |
+|---|---|---|---|
+| RF-50 | El comprador ve sus apartados y su estado; puede cancelar | M | ⬜ |
+| RF-51 | El vendedor acepta, rechaza y marca como entregado | M | ⬜ |
+| RF-52 | La lista se actualiza sola (tiempo real) | D | ⬜ |
+| RF-53 | Notificación push al vendedor cuando le apartan | F | ⬜ |
 
 ## No funcionales
 
 | ID | Requerimiento |
 |---|---|
-| RNF-01 | Se usa bien desde el celular (la mayoría de vendedores lo abrirá ahí). |
-| RNF-02 | Un vendedor nuevo configura su negocio en menos de 10 minutos. |
-| RNF-03 | Cada vendedor solo puede ver sus datos (RLS en todas las tablas). |
-| RNF-04 | Costo $0 en la etapa escolar (planes gratis de Supabase, Vercel, n8n self-hosted). |
-| RNF-05 | Un mensaje de WhatsApp aparece en el panel en menos de 10 segundos. |
-| RNF-06 | Ninguna llave secreta en el repositorio. |
-
-## Guía de entrevista (objetivo 1)
-
-1. ¿Qué vendes y por qué redes? ¿Cuántos pedidos a la semana?
-2. Cuéntame tu último pedido, desde el primer mensaje hasta la entrega.
-3. ¿Dónde anotas los pedidos y los anticipos?
-4. En el último mes, ¿cuántos pedidos o pagos se te perdieron o confundieron?
-5. ¿Cuánto tiempo al día se te va en contestar mensajes?
-6. ¿Qué preguntas te hacen una y otra vez?
-7. ¿Usarías una página para esto? ¿Qué te haría dejar de usarla?
-
-Guarden las respuestas resumidas en `docs/entrevistas/` (sin datos personales).
+| RNF-01 | Una sola base de código para Android, iPhone y web (Expo) |
+| RNF-02 | Cada usuario solo puede modificar su tienda, sus productos y sus apartados (RLS en Supabase) |
+| RNF-03 | Se usa cómodamente en celular; en compu el contenido se centra a 720 px |
+| RNF-04 | Fotos públicas en Supabase Storage; cada usuario sube solo a su carpeta |
+| RNF-05 | Sin llaves secretas en la app: solo la *publishable key* de Supabase |

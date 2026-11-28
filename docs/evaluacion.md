@@ -1,53 +1,39 @@
-# Plan de evaluación (objetivo 4)
+# Demo y evaluación (objetivo 4)
 
-Meta: demostrar con datos que MiGlobo reduce pedidos perdidos, pagos sin registrar y
-tiempo de gestión, y que es fácil de usar.
+## Guion de la demo (5–7 minutos)
 
-## Participantes
+Antes de presentar: correr otra vez [`supabase/seed.sql`](../supabase/seed.sql) para que los
+check-ins estén vigentes, y tener dos dispositivos: uno como **comprador**
+(`alumno@miglobo.test`) y otro como **vendedor** (`brownies@miglobo.test`). Contraseña `demo1234`.
 
-3–5 estudiantes que vendan por redes al menos 5 pedidos por semana. Consentimiento por
-escrito; en el reporte se usan alias (Vendedor 1, 2…).
+1. **El problema (1 min).** “¿Cuántas veces quisieron un brownie o un frappé y no sabían quién vendía ni dónde estaba?”
+2. **Comprador · Inicio.** Mostrar “En el campus ahora”, buscar “brownie”, filtrar por categoría.
+3. **Comprador · Mapa.** Los puntos verdes con número; tocar el CID y ver quién está ahí y hasta qué hora.
+4. **Comprador · Producto.** Abrir el brownie → “Lo quiero” con 2 piezas y una nota → se descuenta el stock.
+5. **Vendedor · Apartados.** En el otro celular aparece el apartado al instante → **Aceptar**.
+6. **Comprador.** El apartado ya dice “Aceptado · Recógelo en CID (Biblioteca)”.
+7. **Vendedor · Mi tienda.** Hacer check-in en otro punto (“Módulo Beta, 1 hora”) → en el mapa del comprador se mueve.
+8. **Vendedor · Producto nuevo** con foto desde la galería, en vivo.
+9. **QR.** Mostrar el código de la tienda y escanearlo.
+10. **Cierre.** Qué se dejó fuera a propósito (pagos, verificación de alumnos) y qué sigue.
 
-## Diseño antes / después
+Plan B si falla el internet de la escuela: llevar los celulares con datos móviles y un
+video corto grabado de este mismo guion.
 
-| Etapa | Duración | Qué hacen |
+## Prueba con compañeros
+
+Pedirle a 5–8 compañeros de CUCEI que, sin ayuda, hagan tres tareas en la app:
+
+| Tarea | ¿Lo logró? | Tiempo |
 |---|---|---|
-| Línea base | 1 semana | Venden como siempre. Al final de cada día llenan un mini formulario. |
-| Con MiGlobo | 1–2 semanas | Usan la página + WhatsApp conectado. Mismo formulario diario. |
+| Encontrar quién vende algo de comer ahora mismo y dónde está | | |
+| Apartar un producto | | |
+| Abrir su propia tienda y subir un producto | | |
 
-## Métricas
+Al final contestan el cuestionario **SUS** (System Usability Scale, 10 preguntas en escala
+1–5; más de 68 es aceptable) y dos preguntas abiertas:
 
-| Métrica | Cómo se mide | Antes | Después |
-|---|---|---|---|
-| Pedidos perdidos u olvidados por semana | Formulario diario | | |
-| Pagos/anticipos sin registrar | Formulario diario + revisión con el vendedor | | |
-| Minutos al día gestionando pedidos | Formulario diario (autoreporte) | | |
-| Entregas con confusión de lugar u hora | Formulario diario | | |
-| Usabilidad (SUS, 0–100) | Cuestionario al final; >68 = aceptable | — | |
-| Precisión de la IA | % de mensajes bien clasificados vs. revisión manual | — | |
+1. ¿Lo usarías para comprar en CUCEI? ¿Por qué?
+2. Si vendes algo, ¿lo usarías para vender? ¿Qué le falta?
 
-Formulario diario sugerido (Google Forms, 1 minuto):
-
-1. ¿Cuántos pedidos tuviste hoy?
-2. ¿Se te olvidó o perdió alguno? ¿Cuántos?
-3. ¿Hubo algún anticipo o pago que no anotaste?
-4. ¿Alguna confusión con lugar u hora de entrega?
-5. ¿Cuánto tiempo aprox. le dedicaste a contestar y organizar pedidos?
-
-## Precisión de la IA
-
-Cada mensaje en `mensajes` tiene la `intencion` que puso la IA. Al final, revisen a mano
-una muestra (o todos) y calculen:
-
-```sql
--- Exporta para revisar a mano en una hoja de cálculo.
-select created_at, texto, intencion
-from mensajes
-where direccion = 'entrante'
-order by created_at;
-```
-
-## Cuestionario SUS
-
-Las 10 preguntas estándar del System Usability Scale, en escala 1–5. Hay versiones en
-español validadas; citen la que usen en el reporte.
+En el reporte se usan alias (Participante 1, 2…).

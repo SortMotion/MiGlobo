@@ -1,67 +1,53 @@
 # Configurar Supabase
 
-Lo hace **una sola persona**. Después invita al resto del equipo.
+Lo hace **una sola persona** del equipo. Los demás solo necesitan la URL y la
+*publishable key*. Se puede usar el proyecto que ya teníamos: la migración borra las
+tablas viejas (WhatsApp/n8n) y crea las nuevas.
 
-## 1. Crear el proyecto
+## 1. Proyecto
 
-1. Entra a https://supabase.com/dashboard y crea un proyecto (región: la más cercana, p. ej. `us-east`).
-2. **Organization → Team → Invite**: agrega a los demás integrantes.
+1. Entra a [supabase.com](https://supabase.com) → **New project** (o abre el que ya existe).
+2. Invita al equipo: **Organization settings → Members**.
 
-## 2. Crear las tablas
+## 2. Correr la migración
 
-**Opción fácil: SQL Editor.** Abre cada archivo de `supabase/migrations/` **en orden**,
-pégalo en *SQL Editor* y ejecútalo:
+La migración llega con el issue *Esquema de Supabase* (Andy).
 
-1. `20261030000000_esquema_inicial.sql`
-2. `20261030000100_funciones_n8n.sql`
+1. **SQL Editor → New query.**
+2. Pega todo [`supabase/migrations/20261128000000_mercado_cucei.sql`](../supabase/migrations/20261128000000_mercado_cucei.sql) y dale **Run**.
+3. En **Table Editor** deben aparecer `perfiles`, `tiendas`, `productos`, `apartados` y `favoritos`,
+   y en **Storage** el bucket `fotos`.
 
-**Opción CLI** (útil cuando haya más migraciones):
+> ⚠️ Borra las tablas viejas (`negocios`, `pedidos`, `mensajes`…) con sus datos. Las cuentas
+> de usuario se conservan.
 
-```bash
-npx supabase init
-```
+## 3. Datos demo
 
-```bash
-npx supabase link --project-ref TU_PROJECT_REF
-```
+1. Abre [`supabase/seed.sql`](../supabase/seed.sql). Si quieren probar el botón de WhatsApp,
+   cambia `v_whatsapp text := null;` por el número de alguien del equipo, por ejemplo
+   `v_whatsapp text := '523312345678';`.
+2. Pégalo en otra query del SQL Editor y dale **Run**.
+3. Crea 7 tiendas con 25 productos y una cuenta de comprador. Contraseña de todas: `demo1234`.
+   Se puede volver a correr cuando quieran dejar la demo como nueva (por ejemplo, para
+   renovar los check-ins, que duran unas horas).
 
-```bash
-npx supabase db push
-```
+## 4. Desactivar la confirmación de correo
 
-> **Regla de oro:** una migración que ya se corrió **no se edita**. Si hay que cambiar algo,
-> se crea un archivo nuevo con fecha más reciente, p. ej. `20261105120000_pagos_comprobante.sql`.
+**Authentication → Sign In / Providers → Email** → apaga **Confirm email**. Así, quien se
+registra entra directo sin tener que abrir su correo.
 
-## 3. Llaves
+## 5. Llaves para la app
 
-*Project Settings → API Keys*:
+**Project Settings → API Keys**:
 
-| Llave | Dónde va |
-|---|---|
-| Project URL | `web/.env.local` → `NEXT_PUBLIC_SUPABASE_URL` y en n8n |
-| Publishable key (`sb_publishable_…`) | `web/.env.local` → `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` |
-| Secret key (`sb_secret_…`) | **Solo** en la credencial de n8n. Nunca en git ni en `web/` |
+- **Project URL** → `EXPO_PUBLIC_SUPABASE_URL`
+- **Publishable key** (`sb_publishable_…`) → `EXPO_PUBLIC_SUPABASE_KEY`
 
-Compártanlas por un canal privado, no en el repo ni en issues.
+Van en `app/.env.local` (copia `app/.env.example`). La **secret key nunca** va en la app ni
+en el repo. Compártanlas por un canal privado.
 
-## 4. Login
+## Cambios a la base de datos
 
-*Authentication → Sign In / Providers → Email*:
-
-- Para desarrollo, desactiven **Confirm email** para poder crear cuentas sin revisar el correo.
-- Para las pruebas con usuarios reales, actívenlo de nuevo y pongan la URL de producción en
-  *Authentication → URL Configuration → Site URL*.
-
-## 5. Datos de prueba
-
-Crea tu cuenta y tu negocio desde la web, luego corre `supabase/seed.sql` en el SQL Editor.
-
-## 6. Conectar tu WhatsApp de prueba a tu negocio
-
-Mientras no exista la pantalla para hacerlo (RF-03):
-
-```sql
-update negocios
-set whatsapp_phone_number_id = 'EL_PHONE_NUMBER_ID_DE_META'
-where slug = 'tu-slug';
-```
+Si alguien necesita cambiar el esquema, hace **un archivo nuevo** en `supabase/migrations/`
+con fecha en el nombre (`20261201000000_resenas.sql`) y lo corre en el SQL Editor. No se
+edita una migración que ya se aplicó.
