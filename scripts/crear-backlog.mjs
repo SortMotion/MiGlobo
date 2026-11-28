@@ -40,13 +40,17 @@ for (const l of labels) {
 }
 
 // ─── Milestones (fases) ───────────────────────────────────────────────
-const milestonesExistentes = DRY
-  ? []
-  : ghJson(["api", `repos/${REPO}/milestones?state=all&per_page=100`]).map((m) => m.title);
+const milestones = DRY ? [] : ghJson(["api", `repos/${REPO}/milestones?state=all&per_page=100`]);
+const milestonesExistentes = milestones.map((m) => m.title);
 for (const f of fases) {
   if (milestonesExistentes.includes(f.titulo)) continue;
   gh(["api", `repos/${REPO}/milestones`, "-f", `title=${f.titulo}`, "-f", `description=${f.descripcion}`]);
   log("milestone", f.titulo);
+}
+// Las fases del proyecto anterior se cierran (no se borran, para no perder el historial).
+for (const m of milestones.filter((x) => x.state === "open" && !fases.some((f) => f.titulo === x.title))) {
+  gh(["api", "-X", "PATCH", `repos/${REPO}/milestones/${m.number}`, "-f", "state=closed"]);
+  log("milestone cerrado", m.title);
 }
 
 // ─── Project ──────────────────────────────────────────────────────────
@@ -131,8 +135,16 @@ const ponerCampo = (itemId, campo, valor) => {
 const existentes = new Map(
   DRY
     ? []
-    : ghJson(["issue", "list", "--repo", REPO, "--state", "all", "--limit", "500", "--json", "title,url,state,assignees"]).map(
-        (x) => [x.title, { url: x.url, abierto: x.state === "OPEN", asignados: x.assignees.map((a) => a.login) }],
+    : ghJson(["issue", "list", "--repo", REPO, "--state", "all", "--limit", "500", "--json", "title,url,state,assignees,labels"]).map(
+        (x) => [
+          x.title,
+          {
+            url: x.url,
+            abierto: x.state === "OPEN",
+            asignados: x.assignees.map((a) => a.login),
+            tarea: x.labels.some((l) => l.name === "tarea"),
+          },
+        ],
       ),
 );
 
@@ -141,23 +153,31 @@ const urls = new Map();
 
 let creados = 0;
 let cerrados = 0;
+
+// ─── Issues del proyecto anterior ─────────────────────────────────────
+// Las tareas abiertas que ya no están en backlog.mjs se cierran como "not planned" y salen
+// del Project. Solo las que tienen label "tarea": los reportes de error no se tocan.
+const titulos = new Set(issues.map((x) => x.titulo));
+for (const [titulo, x] of existentes) {
+  if (!x.abierto || !x.tarea || titulos.has(titulo)) continue;
+  gh([
+    "issue", "close", x.url, "--reason", "not planned",
+    "--comment", "Cerrado: el proyecto cambió a un mercado de emprendedores de CUCEI en Expo (ver docs/planteamiento.md).",
+  ]);
+  try {
+    const item = ghJson(["project", "item-add", String(project.number), "--owner", OWNER, "--url", x.url, "--format", "json"]);
+    gh(["project", "item-delete", String(project.number), "--owner", OWNER, "--id", item.id]);
+  } catch {
+    // Si no estaba en el Project, no pasa nada.
+  }
+  cerrados++;
+  log("cerrado  ", titulo, x.url);
+}
+
 for (const issue of issues) {
   const asignados = issue.rol ? equipo[issue.rol] : [];
   const existente = existentes.get(issue.titulo);
   let url = existente?.url;
-
-  // Issues que se quitaron del backlog: se cierran como "not planned" y salen del Project.
-  if (issue.cerrar) {
-    if (!existente?.abierto) continue;
-    gh(["issue", "close", url, "--reason", "not planned", "--comment", "Fuera del backlog: el tablero solo lleva tareas de código."]);
-    const item = DRY
-      ? { id: "ITEM" }
-      : ghJson(["project", "item-add", String(project.number), "--owner", OWNER, "--url", url, "--format", "json"]);
-    gh(["project", "item-delete", String(project.number), "--owner", OWNER, "--id", item.id]);
-    cerrados++;
-    log("cerrado  ", issue.titulo, url ?? "");
-    continue;
-  }
 
   const nuevo = !url;
   if (nuevo) {
