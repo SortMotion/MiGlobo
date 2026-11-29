@@ -16,4 +16,4 @@ labels: tarea
 
 ## Notas
 
-<!-- Pantallas, tablas o flujos de n8n que toca. -->
+<!-- Pantallas o tablas que toca. -->

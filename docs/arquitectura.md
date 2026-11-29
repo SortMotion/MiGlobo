@@ -2,81 +2,88 @@
 
 ```mermaid
 flowchart LR
-    C[Comprador] -- escribe --> WA[WhatsApp]
-    C -- visita --> PUB["/t/slug<br/>Página pública"]
-    PUB -- botón wa.me --> WA
-
-    WA -- webhook --> N8N[n8n]
-    N8N -- "rpc registrar_mensaje_whatsapp" --> DB[(Supabase<br/>Postgres)]
-    N8N -- texto + catálogo --> IA[Modelo de IA]
-    IA -- "intención, productos,<br/>lugar, hora" --> N8N
-    N8N -- "rpc registrar_pedido_ia" --> DB
-    N8N -- confirmación --> WA
-
-    V[Vendedor] -- usa --> PANEL["/panel<br/>Next.js"]
-    PANEL -- "lee/escribe (RLS)" --> DB
-    DB -- tiempo real --> PANEL
+    C[Comprador] -- usa --> APP["App MiGlobo<br/>Expo: Android, iPhone, web"]
+    V[Vendedor] -- usa --> APP
+    APP -- "lee/escribe (RLS)" --> DB[(Supabase<br/>Postgres)]
+    APP -- "rpc apartar" --> DB
+    APP -- fotos --> ST[Supabase Storage]
+    DB -- tiempo real --> APP
+    APP -- "botón wa.me" --> WA[WhatsApp]
+    OSM[OpenStreetMap] -- "generar-plano.mjs" --> PLANO["Plano de CUCEI<br/>(SVG en la app)"]
+    PLANO --> APP
 ```
 
 ## Piezas
 
 | Pieza | Responsabilidad | Por qué esta opción |
 |---|---|---|
-| **Next.js (web/)** | Panel del vendedor y página pública. Server Components leen de Supabase; Server Actions escriben. | Un solo proyecto para frontend y backend; despliegue gratis en Vercel. |
-| **Supabase** | Postgres, login (correo + contraseña), tiempo real y, después, Storage para fotos y comprobantes. | Plan gratis, RLS para que cada vendedor vea solo lo suyo, n8n tiene nodo nativo. |
-| **n8n** | Recibe webhooks de WhatsApp, llama a la IA y a las funciones de Postgres, responde al cliente. | Lo pide el proyecto; flujos visuales que todo el equipo entiende. |
-| **IA** | Clasifica el mensaje y extrae el pedido en JSON. | Va dentro de n8n, así se puede cambiar de proveedor sin tocar código. |
+| **Expo (app/)** | Todas las pantallas: catálogo, mapa, apartados y tienda del vendedor. Expo Router para la navegación. | Un solo código para Android, iPhone y web; se prueba en el celular con Expo Go sin publicar en tiendas. |
+| **Supabase** | Postgres, login (correo + contraseña), Storage para fotos y tiempo real para los apartados. | Plan gratis, RLS para que cada quien modifique solo lo suyo, cliente oficial para React Native. |
+| **Plano de CUCEI** | Dibujo del campus con los edificios reales y 16 puntos de venta. | Sale de OpenStreetMap (licencia libre); no necesita llaves de Google Maps y se ve igual en web y celular. |
+| **WhatsApp** | Contacto directo con el vendedor (enlace `wa.me` con mensaje ya escrito). | Todos lo usan; no hace falta construir un chat propio. |
 
 ## Decisiones importantes
 
-1. **La lógica de datos vive en Postgres, no en n8n.** n8n llama funciones (`registrar_mensaje_whatsapp`,
-   `registrar_pedido_ia`, …) en vez de hacer 5 inserts sueltos. Así se versiona en git, se puede
-   probar con SQL y n8n queda simple.
-2. **Seguridad con RLS.** El navegador usa la *publishable key*; Postgres filtra por `owner_id`.
-   n8n usa la *secret key* (se salta RLS) y solo puede llamar las funciones.
-3. **Un negocio por usuario** por ahora. La tabla ya tiene `owner_id`, así que pasar a varios
-   integrantes por negocio es agregar una tabla `miembros` después.
-4. **Pagos: solo se registran**, no se cobran en la página (pregunta abierta del análisis).
-   Los anticipos se marcan como `verificado` cuando el vendedor confirma la transferencia.
-5. **Cache Components de Next.js 16 está activo.** Todo lo que lee sesión o base de datos va
-   dentro de `<Suspense>`. Ver el patrón en cualquier página de `web/src/app/panel/`.
+1. **La lógica delicada vive en Postgres.** Apartar revisa y descuenta las piezas en una sola
+   función (`apartar`), y si el apartado se cancela un trigger las regresa. Así dos personas
+   no pueden apartar la última pieza al mismo tiempo.
+2. **Seguridad con RLS.** La app usa solo la *publishable key*; Postgres decide qué puede ver
+   y cambiar cada usuario. No hay servidor propio ni llave secreta en la app.
+3. **Una tienda por usuario** por ahora (`owner_id` único). Cualquiera puede comprar.
+4. **No se cobra en la app.** El comprador aparta y paga en persona; la tienda dice qué
+   formas de pago acepta.
+5. **Ubicación por puntos, no por GPS.** El vendedor elige un punto del plano y por cuánto
+   tiempo (`en_campus_hasta`). Al pasar la hora deja de aparecer solo, sin procesos extra.
+6. **Registro abierto.** Para la entrega escolar no se verifica el correo institucional.
 
 ## Modelo de datos
 
 ```mermaid
 erDiagram
-    negocios ||--o{ productos : vende
-    negocios ||--o{ clientes : tiene
-    negocios ||--o{ mensajes : recibe
-    negocios ||--o{ pedidos : registra
-    clientes ||--o{ mensajes : escribe
-    clientes ||--o{ pedidos : hace
-    mensajes |o--o| pedidos : "origen (IA)"
-    pedidos ||--|{ pedido_items : contiene
-    productos |o--o{ pedido_items : ""
-    pedidos ||--o{ pagos : "anticipos"
-    pedidos ||--o{ entregas : "citas"
+    perfiles ||--o| tiendas : "abre"
+    tiendas ||--o{ productos : vende
+    perfiles ||--o{ apartados : "aparta"
+    productos ||--o{ apartados : ""
+    tiendas ||--o{ apartados : recibe
+    perfiles ||--o{ favoritos : sigue
+    tiendas ||--o{ favoritos : ""
 ```
 
-Detalle de columnas: [`../supabase/migrations/20261030000000_esquema_inicial.sql`](../supabase/migrations/20261030000000_esquema_inicial.sql).
-La vista `pedidos_resumen` calcula `pagado` y `saldo` de cada pedido.
+| Tabla | Qué guarda |
+|---|---|
+| `perfiles` | Nombre y carrera de cada usuario; se crea sola al registrarse |
+| `tiendas` | Datos de la tienda, punto habitual y check-in (`punto_actual`, `en_campus_hasta`, `nota_ubicacion`) |
+| `productos` | Productos con precio, foto y piezas (`stock` vacío = sin control) |
+| `apartados` | Quién apartó qué, cuántas piezas y su estado: pendiente → aceptado → entregado, o cancelado |
+| `favoritos` | Tiendas que sigue cada usuario |
 
-## Estructura de `web/src`
+Detalle de columnas: `supabase/migrations/20261128000000_mercado_cucei.sql`.
+
+## Estructura de `app/src`
 
 ```
-app/
-  page.tsx              Landing
-  login/                Iniciar sesión / crear cuenta (Server Actions)
-  panel/
-    layout.tsx          Menú + "crea tu negocio" si aún no tiene
-    actions.ts          Todas las escrituras del panel
-    mensajes/ pedidos/ anticipos/ entregas/ productos/
-  t/[slug]/             Página pública de cada tienda
+app/                    Rutas (cada archivo es una pantalla)
+  _layout.tsx           Navegación y sesión
+  (tabs)/
+    index.tsx           Inicio: búsqueda, categorías, "En el campus ahora"
+    mapa.tsx            Plano de CUCEI con quién está en cada punto
+    apartados.tsx       Lo que aparté / pedidos de mi tienda
+    mi-tienda.tsx       Check-in, mis productos, mi cuenta
+  tienda/[id].tsx       Página pública de una tienda
+  tienda/editar.tsx     Abrir o editar mi tienda
+  producto/[id].tsx     Detalle de producto y apartar
+  producto/editar.tsx   Crear o editar producto
+  login.tsx             Entrar / crear cuenta
+  qr.tsx                Código QR de mi tienda
 components/
-  escuchar-cambios.tsx  Refresca la página con Supabase Realtime
+  ui.tsx                Botones, campos, chips, tarjetas
+  tarjetas.tsx          Tarjeta de producto y de tienda
+  plano-campus.tsx      Dibuja el plano y los puntos
+data/
+  plano-cucei.ts        Edificios y puntos (generado por scripts/generar-plano.mjs)
 lib/
-  supabase/             Clientes de Supabase (navegador, servidor, proxy)
-  negocio.ts            Quién es el usuario y cuál es su negocio
-  types.ts              Tipos de las tablas
-proxy.ts                Refresca la sesión y protege /panel
+  supabase.ts           Cliente de Supabase
+  sesion.tsx            Quién es el usuario y cuál es su tienda
+  fotos.ts              Elegir y subir fotos
+  tipos.ts              Tipos de las tablas
 ```

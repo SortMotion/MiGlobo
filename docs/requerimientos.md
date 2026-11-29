@@ -1,94 +1,92 @@
 # Requerimientos
 
 Versión inicial, basada en el planteamiento. **Tarea del objetivo 1:** validarla con
-entrevistas a 3–5 emprendedores (guía abajo) y ajustar prioridades.
+entrevistas a 3–5 emprendedores y 3–5 compradores de CUCEI (guía abajo) y ajustar prioridades.
 
 Prioridad: **M** = mínimo para la demo · **D** = deseable · **F** = futuro.
 
 ## Funcionales
 
-### Cuenta y negocio
+### Cuenta
 | ID | Como… | quiero… | Prioridad | Estado |
 |---|---|---|---|---|
-| RF-01 | vendedor | crear cuenta e iniciar sesión | M | ✅ base |
-| RF-02 | vendedor | registrar mi negocio con nombre, liga pública y WhatsApp | M | ✅ base |
-| RF-03 | vendedor | editar los datos de mi negocio y conectar mi número de WhatsApp | M | ⬜ |
+| RF-01 | alumno | crear cuenta con mi nombre, carrera, correo y contraseña | M | ⬜ |
+| RF-02 | alumno | entrar y que la sesión se quede guardada en mi celular | M | ⬜ |
+| RF-03 | visitante | ver el catálogo y el mapa sin tener cuenta | M | ⬜ |
+
+### Tienda
+| ID | Como… | quiero… | Prioridad | Estado |
+|---|---|---|---|---|
+| RF-10 | vendedor | abrir mi tienda con nombre, descripción, categoría y foto | M | ⬜ |
+| RF-11 | vendedor | poner mi WhatsApp, Instagram, horario y formas de pago | M | ⬜ |
+| RF-12 | vendedor | indicar en qué punto del campus suelo estar | M | ⬜ |
+| RF-13 | vendedor | hacer **check-in** (“Estoy aquí”) en un punto del plano por unas horas | M | ⬜ |
+| RF-14 | vendedor | avisar que ya me fui | M | ⬜ |
+| RF-15 | vendedor | tener un código QR de mi tienda para pegar en mi puesto | D | ⬜ |
+| RF-16 | vendedor | ver cuántas visitas tuvo mi tienda y mis productos | F | ⬜ |
 
 ### Productos
 | ID | Como… | quiero… | Prioridad | Estado |
 |---|---|---|---|---|
-| RF-10 | vendedor | dar de alta productos con precio | M | ✅ base |
-| RF-11 | vendedor | editar, ocultar y poner foto a un producto | D | ⬜ |
+| RF-20 | vendedor | dar de alta productos con foto, precio, categoría y descripción | M | ⬜ |
+| RF-21 | vendedor | llevar las piezas disponibles y que bajen solas al apartar | M | ⬜ |
+| RF-22 | vendedor | marcar un producto como agotado con un toque | M | ⬜ |
+| RF-23 | vendedor | ofrecer productos por encargo con fecha de entrega | F | ⬜ |
 
-### Mensajes
+### Comprar
 | ID | Como… | quiero… | Prioridad | Estado |
 |---|---|---|---|---|
-| RF-20 | vendedor | ver en el panel los mensajes que llegan por WhatsApp | M | ✅ base (falta n8n) |
-| RF-21 | vendedor | ver los mensajes agrupados por cliente (conversación) | M | ⬜ |
-| RF-22 | vendedor | responder desde el panel | D | ⬜ |
-| RF-23 | vendedor | que la IA responda sola preguntas frecuentes (precio, disponibilidad) | D | ⬜ |
-| RF-24 | vendedor | conectar Instagram y Facebook | F | ⬜ |
+| RF-30 | comprador | buscar productos y filtrarlos por categoría | M | ⬜ |
+| RF-31 | comprador | ver quién está en el campus ahora y filtrar “disponible ahora” | M | ⬜ |
+| RF-32 | comprador | ver la página de una tienda: productos, dónde está, horario y pagos | M | ⬜ |
+| RF-33 | comprador | escribirle al vendedor por WhatsApp con un mensaje ya escrito | M | ⬜ |
+| RF-34 | comprador | **apartar** un producto con cantidad y nota | M | ⬜ |
+| RF-35 | comprador | seguir tiendas y ver solo las que sigo | D | ⬜ |
+| RF-36 | comprador | calificar una tienda y dejar una reseña | F | ⬜ |
 
-### Pedidos
+### Mapa del campus
 | ID | Como… | quiero… | Prioridad | Estado |
 |---|---|---|---|---|
-| RF-30 | vendedor | que la IA registre un pedido cuando un cliente pide algo | M | ✅ SQL (falta n8n) |
-| RF-31 | vendedor | ver mis pedidos con estado, total, pagado y lo que falta | M | ✅ base |
-| RF-32 | vendedor | avanzar el estado (pendiente → confirmado → listo → entregado) | M | ✅ base |
-| RF-33 | vendedor | crear, corregir o cancelar un pedido a mano | M | ⬜ |
-| RF-34 | vendedor | ver de qué mensaje salió un pedido de la IA | D | ⬜ |
-| RF-35 | vendedor | filtrar y buscar pedidos por estado, cliente y fecha | D | ⬜ |
-| RF-36 | vendedor | exportar mis pedidos a CSV | D | ⬜ |
+| RF-40 | comprador | ver un plano de CUCEI con los puntos de venta | M | ⬜ |
+| RF-41 | comprador | ver cuántos vendedores hay en cada punto y quiénes son | M | ⬜ |
+| RF-42 | comprador | ver también dónde suelen estar los vendedores | D | ⬜ |
+| RF-43 | comprador | ver en la tienda un mini-mapa con su ubicación | M | ⬜ |
 
-### Anticipos
+### Apartados
 | ID | Como… | quiero… | Prioridad | Estado |
 |---|---|---|---|---|
-| RF-40 | vendedor | registrar un anticipo o pago de un pedido | M | ⬜ |
-| RF-41 | vendedor | subir la foto del comprobante | D | ⬜ |
-| RF-42 | vendedor | marcar un pago como verificado | M | ⬜ |
-
-### Entregas
-| ID | Como… | quiero… | Prioridad | Estado |
-|---|---|---|---|---|
-| RF-50 | vendedor | programar lugar y hora de entrega de un pedido | M | ⬜ (la IA ya puede crearla) |
-| RF-51 | vendedor | ver las entregas del día | M | ✅ base |
-| RF-52 | vendedor | marcar una entrega como realizada | M | ⬜ |
-| RF-53 | comprador | recibir recordatorio por WhatsApp el día de la entrega | D | ⬜ |
-
-### Clientes
-| ID | Como… | quiero… | Prioridad | Estado |
-|---|---|---|---|---|
-| RF-70 | vendedor | ver a mis clientes con sus pedidos y lo que me deben | D | ⬜ |
-
-### Reportes
-| ID | Como… | quiero… | Prioridad | Estado |
-|---|---|---|---|---|
-| RF-80 | vendedor | ver cuánto vendí, cobré y me deben en la semana | D | ⬜ |
-
-### Página pública
-| ID | Como… | quiero… | Prioridad | Estado |
-|---|---|---|---|---|
-| RF-60 | comprador | ver los productos de una tienda y escribirle por WhatsApp | M | ✅ base |
+| RF-50 | comprador | ver mis apartados, su estado y poder cancelarlos | M | ⬜ |
+| RF-51 | vendedor | aceptar, rechazar y marcar como entregado un apartado | M | ⬜ |
+| RF-52 | vendedor | que la lista de apartados se actualice sola | D | ⬜ |
+| RF-53 | vendedor | recibir una notificación cuando me apartan algo | F | ⬜ |
 
 ## No funcionales
 
 | ID | Requerimiento |
 |---|---|
-| RNF-01 | Se usa bien desde el celular (la mayoría de vendedores lo abrirá ahí). |
-| RNF-02 | Un vendedor nuevo configura su negocio en menos de 10 minutos. |
-| RNF-03 | Cada vendedor solo puede ver sus datos (RLS en todas las tablas). |
-| RNF-04 | Costo $0 en la etapa escolar (planes gratis de Supabase, Vercel, n8n self-hosted). |
-| RNF-05 | Un mensaje de WhatsApp aparece en el panel en menos de 10 segundos. |
-| RNF-06 | Ninguna llave secreta en el repositorio. |
+| RNF-01 | Una sola base de código para Android, iPhone y web (Expo). |
+| RNF-02 | Cada usuario solo puede modificar su tienda, sus productos y sus apartados (RLS en todas las tablas). |
+| RNF-03 | Un vendedor nuevo abre su tienda y sube su primer producto en menos de 5 minutos. |
+| RNF-04 | Costo $0 en la etapa escolar (planes gratis de Supabase y Expo). |
+| RNF-05 | Las fotos se guardan en Supabase Storage; cada usuario solo sube a su carpeta. |
+| RNF-06 | Ninguna llave secreta en el repositorio ni en la app (solo la *publishable key*). |
 
 ## Guía de entrevista (objetivo 1)
 
-1. ¿Qué vendes y por qué redes? ¿Cuántos pedidos a la semana?
-2. Cuéntame tu último pedido, desde el primer mensaje hasta la entrega.
-3. ¿Dónde anotas los pedidos y los anticipos?
-4. En el último mes, ¿cuántos pedidos o pagos se te perdieron o confundieron?
-5. ¿Cuánto tiempo al día se te va en contestar mensajes?
-6. ¿Qué preguntas te hacen una y otra vez?
-7. ¿Usarías una página para esto? ¿Qué te haría dejar de usarla?
+**A emprendedores:**
+
+1. ¿Qué vendes en CUCEI? ¿Cuántas ventas haces a la semana?
+2. ¿Cómo se enteran tus compradores de que vendes y de dónde estás?
+3. ¿En qué puntos del campus vendes? ¿Cambia según el día?
+4. ¿Cuántas veces a la semana te preguntan “¿dónde estás?” o “¿todavía tienes?”
+5. ¿Te ha pasado que alguien te busca y no te encuentra?
+6. ¿Usarías una app para esto? ¿Qué te haría dejar de usarla?
+
+**A compradores:**
+
+1. ¿Qué sueles comprar a otros alumnos en el campus?
+2. ¿Cómo te enteras de quién vende qué?
+3. ¿Te ha pasado no encontrar al vendedor o llegar cuando ya se acabó?
+4. ¿Qué te gustaría ver antes de ir a buscar a alguien?
 
 Guarden las respuestas resumidas en `docs/entrevistas/` (sin datos personales).

@@ -1,8 +1,8 @@
 # MiGlobo
 
-Página web para estudiantes que venden por redes sociales: **mensajes, pedidos,
-anticipos y entregas en un solo lugar**, con automatizaciones de IA en n8n que leen
-los chats de WhatsApp y registran los pedidos solos.
+Aplicación (Android, iPhone y web) para los estudiantes emprendedores de CUCEI: **un
+mercado del campus** donde cada quien sube sus productos y los compradores ven qué se
+vende, quién lo vende y **dónde encontrarle ahora mismo** en un plano de CUCEI.
 
 Proyecto final · Equipo: Andy, Diego y Adriel.
 El planteamiento y los objetivos están en [`docs/planteamiento.md`](docs/planteamiento.md).
@@ -11,31 +11,34 @@ El planteamiento y los objetivos están en [`docs/planteamiento.md`](docs/plante
 
 | Carpeta | Qué hay | Tecnología |
 |---|---|---|
-| [`web/`](web) | Panel del vendedor y página pública de cada tienda (`/t/<slug>`) | Next.js 16 + Tailwind |
-| [`supabase/`](supabase) | Esquema de la base de datos, seguridad (RLS) y funciones para n8n | Postgres en Supabase |
-| [`n8n/`](n8n) | Guía del flujo WhatsApp → IA → Supabase, prompt y flujos exportados | n8n |
+| [`app/`](app) | La app: catálogo, mapa del campus, apartados y tienda del vendedor | Expo (React Native) + Expo Router |
+| [`supabase/`](supabase) | Esquema de la base de datos, seguridad (RLS), fotos y datos demo | Postgres en Supabase |
 | [`docs/`](docs) | Arquitectura, requerimientos, roadmap, guías de configuración | Markdown |
+| [`scripts/`](scripts) | Script que crea los issues y el tablero en GitHub | Node + GitHub CLI |
 
 Arquitectura completa: [`docs/arquitectura.md`](docs/arquitectura.md).
 
 ## Arrancar en tu compu
 
-Requisitos: Node 22 o más nuevo, Git y una cuenta en [Supabase](https://supabase.com) (gratis).
+Requisitos: Node 22 o más nuevo, Git, una cuenta en [Supabase](https://supabase.com) (gratis)
+y la app **Expo Go** en tu celular.
 
-1. **Base de datos.** Un solo integrante crea el proyecto en Supabase y corre las
-   migraciones. Los demás usan las mismas llaves. Pasos: [`docs/supabase.md`](docs/supabase.md).
-2. **Web:**
+1. **Base de datos.** Un solo integrante corre la migración en Supabase. Los demás usan las
+   mismas llaves. Pasos: [`docs/supabase.md`](docs/supabase.md).
+2. **App:**
 
    ```bash
-   cd web
+   cd app
    npm install
    cp .env.example .env.local   # y llena las llaves de Supabase
-   npm run dev
+   npx expo start
    ```
 
-   Abre http://localhost:3000, crea una cuenta y luego tu negocio.
+   Escanea el QR con Expo Go (el celular y la compu en la misma red Wi-Fi) o presiona `w`
+   para abrirla en el navegador. Crea una cuenta y luego tu tienda.
 3. **Datos de prueba (opcional):** corre [`supabase/seed.sql`](supabase/seed.sql) en el SQL Editor.
-4. **WhatsApp + n8n:** [`docs/whatsapp.md`](docs/whatsapp.md) y [`n8n/README.md`](n8n/README.md).
+   Crea tiendas y cuentas demo con contraseña `demo1234`.
+4. **APK y versión web:** [`docs/publicar.md`](docs/publicar.md).
 
 ## Cómo trabajamos
 

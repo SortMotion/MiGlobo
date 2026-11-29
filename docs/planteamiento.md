@@ -2,44 +2,53 @@
 
 ## Problema
 
-Un sector creciente de estudiantes y jóvenes emprendedores vende productos de bajo
-volumen (ropa de segunda mano, postres, accesorios) por Instagram, Facebook y WhatsApp.
-Administran todo a mano en varias cuentas y chats, con libretas o notas del teléfono.
-Eso provoca pedidos perdidos, anticipos sin seguimiento, confusiones en el lugar y la
-hora de entrega, y mucho tiempo respondiendo mensajes repetitivos.
+Un sector creciente de estudiantes de CUCEI emprende vendiendo productos y servicios
+dentro del propio campus (postres, desayunos, bebidas, ropa de segunda mano, accesorios,
+componentes electrónicos, asesorías). La difusión depende de historias de Instagram,
+grupos de WhatsApp y el boca a boca, y el punto de venta cambia cada día según el horario
+de clases. Eso provoca que los compradores no sepan qué se vende ni quién lo vende, que no
+encuentren al vendedor en un campus de más de 30 módulos, que lleguen cuando el producto ya
+se agotó, y que el emprendedor pierda tiempo repitiendo precios, fotos y “¿dónde estás?”
+en cada chat.
 
-Mercado Libre y Shopify están pensadas para catálogos grandes, son complejas y cobran
-comisiones. WhatsApp Business atiende una sola red y no controla anticipos ni entregas.
-Falta una herramienta sencilla que reúna las cuentas del emprendedor y, con IA,
-automatice el flujo de venta, el estado del pago y la cita de entrega.
+Mercado Libre y Facebook Marketplace están pensadas para envíos y compradores de toda la
+ciudad, cobran comisiones y no resuelven el encuentro en persona. Los grupos de WhatsApp
+mezclan cientos de mensajes y no muestran disponibilidad ni ubicación. Falta una
+herramienta sencilla, exclusiva de la comunidad de CUCEI, que reúna el catálogo de los
+emprendedores y muestre dónde encontrarlos en el campus en ese momento.
 
 ## Objetivo general
 
-Desarrollar una página web de gestión administrativa para estudiantes y jóvenes
-micro-emprendedores que comercializan productos a través de redes sociales, la cual,
-mediante automatizaciones con inteligencia artificial en n8n, conecte sus cuentas y
-centralice la atención de mensajes, el control de pedidos, el seguimiento de anticipos y
-la coordinación de entregas, con el fin de disminuir las pérdidas económicas por
-desorganización y eficientizar la operación de sus ventas.
+Desarrollar una aplicación móvil y web, a manera de mercado digital para los estudiantes
+emprendedores del Centro Universitario de Ciencias Exactas e Ingenierías (CUCEI) de la
+Universidad de Guadalajara, la cual, mediante un catálogo centralizado de productos y un
+plano interactivo del campus, permita a los vendedores publicar sus productos e indicar su
+ubicación en tiempo real, y a los compradores encontrarlos, consultar la disponibilidad y
+apartar productos, con el fin de facilitar el comercio dentro de la comunidad universitaria
+y aumentar las ventas de los emprendedores.
 
 ## Objetivos particulares
 
 | # | Objetivo | Dónde se ve en el repo |
 |---|---|---|
-| 1 | **Analizar** los procesos actuales de venta, registro y atención de los estudiantes micro-emprendedores, así como la viabilidad técnica de conectar sus redes sociales mediante n8n, para establecer los requerimientos funcionales y técnicos. | [`requerimientos.md`](requerimientos.md), [`whatsapp.md`](whatsapp.md) |
-| 2 | **Diseñar** la arquitectura del sistema, los flujos de automatización con IA y la interfaz, priorizando la simplicidad y la accesibilidad técnica. | [`arquitectura.md`](arquitectura.md), [`../n8n/`](../n8n) |
-| 3 | **Desarrollar e integrar** los módulos de mensajes, pedidos, anticipos y entregas, la conexión con redes sociales mediante n8n y el espacio público de contacto, en una única plataforma web. | [`../web/`](../web), [`../supabase/`](../supabase) |
-| 4 | **Evaluar** la utilidad y usabilidad mediante pruebas de campo con emprendedores reales, para comprobar la reducción de errores administrativos y del tiempo de gestión. | [`evaluacion.md`](evaluacion.md) |
+| 1 | **Analizar** los hábitos de compra y venta de los estudiantes emprendedores de CUCEI y los puntos del campus donde se comercia, para establecer los requerimientos funcionales y técnicos. | [`requerimientos.md`](requerimientos.md) |
+| 2 | **Diseñar** la arquitectura del sistema, el modelo de datos, la interfaz y un plano del campus con los puntos de venta, priorizando la simplicidad y el uso desde el celular. | [`arquitectura.md`](arquitectura.md) |
+| 3 | **Desarrollar e integrar** los módulos de cuentas, tiendas, catálogo, ubicación en el campus y apartados en una única aplicación multiplataforma (Android, iPhone y web). | [`../app/`](../app), [`../supabase/`](../supabase) |
+| 4 | **Evaluar** la utilidad y usabilidad mediante pruebas con estudiantes de CUCEI, para comprobar que la aplicación facilita encontrar productos y vendedores dentro del campus. | [`evaluacion.md`](evaluacion.md) |
 
 ## Cómo demostraremos que se cumplió
 
-- Página funcional con **al menos una red social (WhatsApp) conectada** mediante n8n,
-  que cubra registro de pedidos, control de anticipos y coordinación de entregas.
-- Pruebas de uso con emprendedores reales.
-- Comparación antes/después en pedidos perdidos, pagos sin registrar y tiempo de gestión.
+- App funcional en celular (Expo Go o APK) y en web, con tiendas, catálogo, mapa del campus
+  con ubicación de los vendedores y apartados.
+- Demo con datos de prueba de varios emprendedores en distintos puntos del campus.
+- Pruebas de uso con compañeros de CUCEI: tareas completadas, tiempo y cuestionario SUS.
 
 ## Preguntas abiertas (del análisis)
 
-- ¿Qué permisos pide Meta para conectar cuentas reales de otros vendedores (no solo el número de prueba)?
-- ¿Hasta dónde la IA interpreta los mensajes de forma confiable? → medirlo con los casos de [`../n8n/prompt-extraccion.md`](../n8n/prompt-extraccion.md).
-- ¿Cobro dentro de la página o solo registro de pagos? → por ahora **solo registro**; el cobro lo hace cada vendedor.
+- ¿Cómo asegurar que solo alumnos de CUCEI usen la app? → por ahora **registro abierto**;
+  en el futuro, correo institucional.
+- ¿Cobro dentro de la app o solo apartado? → **solo apartado**; el pago se hace en persona.
+- ¿Ubicación por GPS o por puntos del plano? → **puntos fijos del plano**: es más claro
+  dentro del campus y cuida la privacidad del vendedor.
+- ¿Qué puntos del campus usar? → 16 puntos tomados de OpenStreetMap (CID, Comedor S2,
+  módulos Alfa, Beta, Gamma…); validarlos con los vendedores en las entrevistas.
