@@ -28,6 +28,7 @@ export type Producto = {
   foto_url: string | null;
   stock: number | null;
   disponible: boolean;
+  por_encargo: boolean;
   created_at: string;
 };
 
@@ -42,6 +43,7 @@ export type Apartado = {
   comprador_id: string;
   cantidad: number;
   nota: string | null;
+  fecha_entrega: string | null;
   estado: EstadoApartado;
   created_at: string;
   productos: Pick<Producto, 'nombre' | 'precio' | 'foto_url' | 'categoria'> | null;
@@ -58,4 +60,19 @@ export type Resena = {
   created_at: string;
   updated_at: string;
   perfiles: Pick<Perfil, 'nombre' | 'carrera'> | null;
+};
+
+export type ProductoMasVisto = {
+  producto_id: string;
+  nombre: string;
+  foto_url: string | null;
+  visitas: number;
+};
+
+export type MetricasSemana = {
+  visitas_tienda: number;
+  visitas_productos: number;
+  apartados_semana: number;
+  unidades_semana: number;
+  productos_mas_vistos: ProductoMasVisto[];
 };
