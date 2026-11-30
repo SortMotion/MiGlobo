@@ -74,7 +74,7 @@
     if (!miTienda && !editando) {
         return (
         <Pantalla>
-            <Text style={s.texto}>Primero abre tu tienda en "Mi tienda" para poder agregar productos.</Text>
+            <Text style={s.texto}>Primero abre tu tienda en “Mi tienda” para poder agregar productos.</Text>
             <Boton titulo="Ir a Mi tienda" onPress={() => router.replace('/(tabs)/mi-tienda')} />
         </Pantalla>
         );
