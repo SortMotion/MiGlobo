@@ -28,6 +28,7 @@ export type Producto = {
   foto_url: string | null;
   stock: number | null;
   disponible: boolean;
+  por_encargo: boolean;
   created_at: string;
 };
 
@@ -42,6 +43,7 @@ export type Apartado = {
   comprador_id: string;
   cantidad: number;
   nota: string | null;
+  fecha_entrega: string | null;
   estado: EstadoApartado;
   created_at: string;
   productos: Pick<Producto, 'nombre' | 'precio' | 'foto_url' | 'categoria'> | null;

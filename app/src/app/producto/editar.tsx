@@ -24,6 +24,7 @@
     const [foto, setFoto] = useState<string | null>(null);
     const [controlarPiezas, setControlarPiezas] = useState(false);
     const [stockTexto, setStockTexto] = useState('10');
+    const [porEncargo, setPorEncargo] = useState(false);
     const [disponible, setDisponible] = useState(true);
 
     const [cargandoInicial, setCargandoInicial] = useState(editando);
@@ -52,6 +53,7 @@
             setPrecioTexto(String(p.precio));
             setCat(p.categoria);
             setFoto(p.foto_url);
+            setPorEncargo(Boolean(p.por_encargo));
             setDisponible(p.disponible);
             if (p.stock != null) {
             setControlarPiezas(true);
@@ -119,6 +121,7 @@
         categoria: cat,
         foto_url: foto,
         stock: stockValor,
+        por_encargo: porEncargo,
         disponible: stockValor === 0 ? false : disponible,
         };
 
@@ -174,7 +177,7 @@
             etiqueta="Nombre del producto"
             value={nombre}
             onChangeText={setNombre}
-            placeholder="Brownie clásico"
+            placeholder="Brownie clásico o pastel"
         />
 
         <Campo
@@ -206,6 +209,18 @@
                 />
             ))}
             </View>
+        </View>
+
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <View style={{ flex: 1, gap: 2 }}>
+            <Text style={s.etiqueta}>Por encargo</Text>
+            <Text style={s.ayuda}>Ideal para pasteles o pedidos grandes; el comprador elegirá fecha de entrega.</Text>
+            </View>
+            <Switch
+            value={porEncargo}
+            onValueChange={setPorEncargo}
+            trackColor={{ true: C.primario, false: C.borde }}
+            />
         </View>
 
         <View style={{ gap: 10 }}>
