@@ -40,6 +40,8 @@ y la app **Expo Go** en tu celular.
    Crea tiendas y cuentas demo con contraseña `demo1234`.
 4. **APK y versión web:** [`docs/publicar.md`](docs/publicar.md).
 
+5. **Versión web:** https://miglobo.expo.app
+
 ## Cómo trabajamos
 
 Ramas, commits y Pull Requests: [`CONTRIBUTING.md`](CONTRIBUTING.md).
