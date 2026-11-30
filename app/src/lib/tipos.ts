@@ -48,3 +48,14 @@ export type Apartado = {
   tiendas: Pick<Tienda, 'id' | 'nombre' | 'whatsapp' | 'punto_actual' | 'punto_habitual' | 'en_campus_hasta'> | null;
   perfiles: Pick<Perfil, 'nombre' | 'carrera'> | null;
 };
+
+export type Resena = {
+  id: string;
+  tienda_id: string;
+  autor_id: string;
+  estrellas: number;
+  comentario: string | null;
+  created_at: string;
+  updated_at: string;
+  perfiles: Pick<Perfil, 'nombre' | 'carrera'> | null;
+};
