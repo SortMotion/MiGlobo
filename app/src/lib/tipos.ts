@@ -48,3 +48,18 @@ export type Apartado = {
   tiendas: Pick<Tienda, 'id' | 'nombre' | 'whatsapp' | 'punto_actual' | 'punto_habitual' | 'en_campus_hasta'> | null;
   perfiles: Pick<Perfil, 'nombre' | 'carrera'> | null;
 };
+
+export type ProductoMasVisto = {
+  producto_id: string;
+  nombre: string;
+  foto_url: string | null;
+  visitas: number;
+};
+
+export type MetricasSemana = {
+  visitas_tienda: number;
+  visitas_productos: number;
+  apartados_semana: number;
+  unidades_semana: number;
+  productos_mas_vistos: ProductoMasVisto[];
+};
