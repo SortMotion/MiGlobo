@@ -1,6 +1,6 @@
     import { Ionicons } from '@expo/vector-icons';
     import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-    import { useCallback, useState } from 'react';
+    import { useCallback, useEffect, useRef, useState } from 'react';
     import { Alert, Linking, Pressable, Text, View } from 'react-native';
 
     import { Foto } from '@/components/tarjetas';
@@ -114,6 +114,13 @@
     const [cargando, setCargando] = useState(true);
     const [cambiandoSeguir, setCambiandoSeguir] = useState(false);
     const [error, setError] = useState('');
+    const visitaRegistradaRef = useRef<string | null>(null);
+
+    useEffect(() => {
+        if (!tienda?.id || visitaRegistradaRef.current === tienda.id) return;
+        visitaRegistradaRef.current = tienda.id;
+        void supabase.rpc('registrar_visita', { p_tienda: tienda.id, p_producto: null });
+    }, [tienda?.id]);
 
     const cargarDatos = useCallback(async () => {
         if (!tiendaId) {

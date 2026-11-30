@@ -1,5 +1,5 @@
 import { Stack, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Platform, Text, View } from 'react-native';
 
 import { Foto, TiendaFila } from '@/components/tarjetas';
@@ -37,6 +37,13 @@ export default function DetalleProducto() {
   const [cantidad, setCantidad] = useState(1);
   const [nota, setNota] = useState('');
   const [apartando, setApartando] = useState(false);
+  const visitaProductoRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!p?.id || !p?.tienda_id || visitaProductoRef.current === p.id) return;
+    visitaProductoRef.current = p.id;
+    void supabase.rpc('registrar_visita', { p_tienda: p.tienda_id, p_producto: p.id });
+  }, [p?.id, p?.tienda_id]);
 
   const cargar = useCallback(async () => {
     const { data } = await supabase.from('productos').select('*, tiendas(*)').eq('id', id).maybeSingle();

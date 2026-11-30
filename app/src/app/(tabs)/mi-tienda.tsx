@@ -142,6 +142,7 @@
             <Boton chico tipo="secundario" icono="eye-outline" titulo="Ver" style={{ flex: 1 }} onPress={() => router.push(`/tienda/${miTienda.id}`)} />
             <Boton chico tipo="secundario" icono="create-outline" titulo="Editar" style={{ flex: 1 }} onPress={() => router.push('/tienda/editar')} />
             <Boton chico tipo="secundario" icono="qr-code-outline" titulo="QR" style={{ flex: 1 }} onPress={() => router.push('/qr')} />
+            <Boton chico tipo="secundario" icono="stats-chart-outline" titulo="Métricas" style={{ flex: 1 }} onPress={() => router.push('/tienda/metricas')} />
             </View>
         </Tarjeta>
 
