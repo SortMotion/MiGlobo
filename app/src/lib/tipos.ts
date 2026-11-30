@@ -1,0 +1,50 @@
+export type Perfil = { id: string; nombre: string; carrera: string | null };
+
+export type Tienda = {
+  id: string;
+  owner_id: string;
+  nombre: string;
+  descripcion: string | null;
+  categoria: string;
+  whatsapp: string | null;
+  instagram: string | null;
+  foto_url: string | null;
+  pagos: string[];
+  punto_habitual: string | null;
+  horario: string | null;
+  punto_actual: string | null;
+  nota_ubicacion: string | null;
+  en_campus_hasta: string | null;
+  created_at: string;
+};
+
+export type Producto = {
+  id: string;
+  tienda_id: string;
+  nombre: string;
+  descripcion: string | null;
+  precio: number;
+  categoria: string;
+  foto_url: string | null;
+  stock: number | null;
+  disponible: boolean;
+  created_at: string;
+};
+
+export type ProductoConTienda = Producto & { tiendas: Tienda };
+
+export type EstadoApartado = 'pendiente' | 'aceptado' | 'entregado' | 'cancelado';
+
+export type Apartado = {
+  id: string;
+  producto_id: string;
+  tienda_id: string;
+  comprador_id: string;
+  cantidad: number;
+  nota: string | null;
+  estado: EstadoApartado;
+  created_at: string;
+  productos: Pick<Producto, 'nombre' | 'precio' | 'foto_url' | 'categoria'> | null;
+  tiendas: Pick<Tienda, 'id' | 'nombre' | 'whatsapp' | 'punto_actual' | 'punto_habitual' | 'en_campus_hasta'> | null;
+  perfiles: Pick<Perfil, 'nombre' | 'carrera'> | null;
+};
