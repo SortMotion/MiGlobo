@@ -1,6 +1,6 @@
     import { Ionicons } from '@expo/vector-icons';
-    import { router, useLocalSearchParams } from 'expo-router';
-    import { useCallback, useEffect, useState } from 'react';
+    import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+    import { useCallback, useState } from 'react';
     import { Alert, Linking, Pressable, Text, View } from 'react-native';
 
     import { Foto } from '@/components/tarjetas';
@@ -105,6 +105,7 @@
     const { id } = useLocalSearchParams<{ id?: string }>();
     const tiendaId = Array.isArray(id) ? id[0] : id;
     const { session } = useSesion();
+    const userId = session?.user?.id;
 
     const [tienda, setTienda] = useState<Tienda | null>(null);
     const [productos, setProductos] = useState<Producto[]>([]);
@@ -124,7 +125,7 @@
         setCargando(true);
         setError('');
 
-        const [{ data: tiendaData, error: tiendaErr }, { data: prodData, error: prodErr }, { count, error: countErr }] =
+        const [{ data: tiendaData, error: tiendaErr }, { data: prodData, error: prodErr }, { data: count, error: countErr }] =
         await Promise.all([
             supabase.from('tiendas').select('*').eq('id', tiendaId).single(),
             supabase
@@ -132,10 +133,7 @@
             .select('*')
             .eq('tienda_id', tiendaId)
             .order('created_at', { ascending: false }),
-            supabase
-            .from('seguidores')
-            .select('*', { count: 'exact', head: true })
-            .eq('tienda_id', tiendaId),
+            supabase.rpc('contar_seguidores', { p_tienda: tiendaId }),
         ]);
 
         if (tiendaErr || !tiendaData) {
@@ -148,12 +146,12 @@
         if (!prodErr) setProductos((prodData as Producto[]) ?? []);
         if (!countErr && typeof count === 'number') setSeguidoresCount(count);
 
-        if (session?.user?.id) {
+        if (userId) {
         const { data: followRow } = await supabase
-            .from('seguidores')
-            .select('id')
+            .from('favoritos')
+            .select('tienda_id')
             .eq('tienda_id', tiendaId)
-            .eq('user_id', session.user.id)
+            .eq('user_id', userId)
             .maybeSingle();
         setSiguiendo(Boolean(followRow));
         } else {
@@ -161,11 +159,13 @@
         }
 
         setCargando(false);
-    }, [tiendaId, session?.user?.id]);
+    }, [tiendaId, userId]);
 
-    useEffect(() => {
+    useFocusEffect(
+        useCallback(() => {
         void cargarDatos();
-    }, [cargarDatos]);
+        }, [cargarDatos]),
+    );
 
     const toggleSeguir = async () => {
         if (!tiendaId) return;
@@ -180,7 +180,7 @@
         setCambiandoSeguir(true);
         if (siguiendo) {
         const { error: err } = await supabase
-            .from('seguidores')
+            .from('favoritos')
             .delete()
             .eq('tienda_id', tiendaId)
             .eq('user_id', session.user.id);
@@ -193,8 +193,8 @@
         setSeguidoresCount((n) => Math.max(0, n - 1));
         } else {
         const { error: err } = await supabase
-            .from('seguidores')
-            .insert({ tienda_id: tiendaId, user_id: session.user.id });
+            .from('favoritos')
+            .insert({ tienda_id: tiendaId });
         setCambiandoSeguir(false);
         if (err) {
             Alert.alert('Error', err.message);
