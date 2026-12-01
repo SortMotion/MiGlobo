@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import type { ColorValue } from 'react-native';
 
+import { BotonAyuda } from '@/components/guia';
 import { C } from '@/lib/tema';
 
 type Icono = ComponentProps<typeof Ionicons>['name'];
@@ -25,7 +26,10 @@ export default function TabsLayout() {
         headerTitleStyle: { fontWeight: '800', color: C.texto },
         sceneStyle: { backgroundColor: C.fondo },
       }}>
-      <Tabs.Screen name="index" options={{ title: 'MiGlobo', tabBarLabel: 'Inicio', tabBarIcon: icono('home') }} />
+      <Tabs.Screen
+        name="index"
+        options={{ title: 'MiGlobo', tabBarLabel: 'Inicio', tabBarIcon: icono('home'), headerRight: () => <BotonAyuda /> }}
+      />
       <Tabs.Screen name="mapa" options={{ title: '¿Quién está en CUCEI?', tabBarLabel: 'Mapa', tabBarIcon: icono('map') }} />
       <Tabs.Screen name="apartados" options={{ title: 'Apartados', tabBarIcon: icono('bag-handle') }} />
       <Tabs.Screen name="mi-tienda" options={{ title: 'Mi tienda', tabBarIcon: icono('storefront') }} />
