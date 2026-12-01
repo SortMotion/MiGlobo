@@ -1,11 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { Pressable, ScrollView, Switch, Text, View } from 'react-native';
 
 import { Foto } from '@/components/tarjetas';
 import { Boton, Campo, Chip, InsigniaCampus, Pantalla, Tarjeta, Titulo, Vacio, s } from '@/components/ui';
 import { PUNTOS, nombrePunto } from '@/data/plano-cucei';
+import { avisar } from '@/lib/avisos';
 import { enCampus, hora, precio } from '@/lib/formato';
 import { enviarAviso, quitarPush } from '@/lib/notificaciones';
 import { useSesion } from '@/lib/sesion';
@@ -36,7 +37,7 @@ export default function MiTienda() {
       .eq('tienda_id', miTienda.id)
       .order('created_at', { ascending: false });
     if (error) {
-      Alert.alert('Error al cargar productos', error.message);
+      avisar('Error al cargar productos', error.message);
       return;
     }
     setProductos(data ?? []);
@@ -64,7 +65,7 @@ export default function MiTienda() {
   const cerrarSesion = async () => {
     await quitarPush();
     const { error } = await supabase.auth.signOut();
-    if (error) Alert.alert('Error al cerrar sesión', error.message);
+    if (error) avisar('Error al cerrar sesión', error.message);
   };
 
   const cuenta = (
@@ -94,7 +95,7 @@ export default function MiTienda() {
   const activo = enCampus(miTienda);
 
   const checkIn = async () => {
-    if (!punto) return Alert.alert('Escoge dónde estás');
+    if (!punto) return avisar('Escoge dónde estás');
     setGuardando(true);
     const hasta = new Date(Date.now() + duracion * 60000).toISOString();
     const { error } = await supabase
@@ -102,7 +103,7 @@ export default function MiTienda() {
       .update({ punto_actual: punto, en_campus_hasta: hasta, nota_ubicacion: nota.trim() || null })
       .eq('id', miTienda.id);
     setGuardando(false);
-    if (error) return Alert.alert('Error al hacer check-in', error.message);
+    if (error) return avisar('Error al hacer check-in', error.message);
     await recargar();
     await enviarAviso('campus', miTienda.id);
   };
@@ -111,7 +112,7 @@ export default function MiTienda() {
     setGuardando(true);
     const { error } = await supabase.from('tiendas').update({ en_campus_hasta: null }).eq('id', miTienda.id);
     setGuardando(false);
-    if (error) return Alert.alert('Error al actualizar estado', error.message);
+    if (error) return avisar('Error al actualizar estado', error.message);
     await recargar();
   };
 
@@ -122,10 +123,10 @@ export default function MiTienda() {
     const { data, error } = await supabase.from('productos').update(cambios).eq('id', p.id).select('id');
     if (error) {
       setProductos(anterior);
-      Alert.alert('Error al actualizar producto', error.message);
+      avisar('Error al actualizar producto', error.message);
     } else if (!data || data.length === 0) {
       setProductos(anterior);
-      Alert.alert('Sin permiso', 'No tienes permiso para cambiar este producto.');
+      avisar('Sin permiso', 'No tienes permiso para cambiar este producto.');
     }
   };
 

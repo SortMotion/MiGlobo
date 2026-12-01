@@ -1,12 +1,13 @@
-    import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
     import * as Linking from 'expo-linking';
     import { router } from 'expo-router';
     import { useState } from 'react';
-    import { Alert, Image, Platform, Share, Text, View } from 'react-native';
+    import { Image, Platform, Share, Text, View } from 'react-native';
 
     import { Foto } from '@/components/tarjetas';
     import { Boton, Pantalla, Tarjeta, Titulo, Vacio, s } from '@/components/ui';
     import { nombrePunto } from '@/data/plano-cucei';
+    import { avisar } from '@/lib/avisos';
     import { enCampus } from '@/lib/formato';
     import { useSesion } from '@/lib/sesion';
     import { C } from '@/lib/tema';
@@ -68,7 +69,7 @@
         } catch (e) {
         const msg = (e as Error)?.message ?? '';
         if (msg && !msg.toLowerCase().includes('cancel') && !msg.toLowerCase().includes('abort')) {
-            Alert.alert('No se pudo compartir', msg);
+            avisar('No se pudo compartir', msg);
         }
         } finally {
         setCompartiendo(false);

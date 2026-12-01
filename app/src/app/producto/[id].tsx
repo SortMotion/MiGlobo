@@ -1,9 +1,10 @@
 import { Stack, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, Platform, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { Foto, TiendaFila } from '@/components/tarjetas';
 import { Boton, Campo, Cargando, Chip, Pantalla, Tarjeta, Titulo, Vacio, s } from '@/components/ui';
+import { avisar } from '@/lib/avisos';
 import { categoria } from '@/lib/categorias';
 import { abrirWhatsapp, precio } from '@/lib/formato';
 import { enviarAviso } from '@/lib/notificaciones';
@@ -11,9 +12,6 @@ import { useSesion } from '@/lib/sesion';
 import { supabase } from '@/lib/supabase';
 import { C } from '@/lib/tema';
 import type { ProductoConTienda } from '@/lib/tipos';
-
-const avisar = (titulo: string, mensaje?: string) =>
-  Platform.OS === 'web' ? window.alert(mensaje ? `${titulo}\n${mensaje}` : titulo) : Alert.alert(titulo, mensaje);
 
 // Los próximos 7 días para recibir un encargo, en fecha local (AAAA-MM-DD).
 const diasDeEntrega = () =>
