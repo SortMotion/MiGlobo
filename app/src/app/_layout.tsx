@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Text, View } from 'react-native';
 
+import { useNotificaciones } from '@/lib/notificaciones';
 import { SesionProvider, useSesion } from '@/lib/sesion';
 import { faltanLlaves } from '@/lib/supabase';
 import { C } from '@/lib/tema';
@@ -12,6 +13,8 @@ SplashScreen.preventAutoHideAsync();
 
 function Rutas() {
   const { cargando } = useSesion();
+  useNotificaciones();
+
   useEffect(() => {
     if (!cargando) SplashScreen.hideAsync();
   }, [cargando]);

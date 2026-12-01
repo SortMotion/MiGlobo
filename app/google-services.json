@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1056335649074",
+    "project_id": "miglobo-9bb73",
+    "storage_bucket": "miglobo-9bb73.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1056335649074:android:c669211a6c8dd9f997df2b",
+        "android_client_info": {
+          "package_name": "com.miglobo.cucei"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEW2sLdYpzncAvRYJQOTAs8seZR9h5npM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
