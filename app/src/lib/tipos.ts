@@ -51,6 +51,17 @@ export type Apartado = {
   perfiles: Pick<Perfil, 'nombre' | 'carrera'> | null;
 };
 
+export type Resena = {
+  id: string;
+  tienda_id: string;
+  autor_id: string;
+  estrellas: number;
+  comentario: string | null;
+  created_at: string;
+  updated_at: string;
+  perfiles: Pick<Perfil, 'nombre' | 'carrera'> | null;
+};
+
 export type ProductoMasVisto = {
   producto_id: string;
   nombre: string;
