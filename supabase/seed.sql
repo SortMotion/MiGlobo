@@ -156,3 +156,42 @@ begin
   update public.productos set stock = stock - 2 where id = v_brownie;
 end;
 $$;
+
+-- ─── Fotos de los productos demo ──────────────────────────────────────
+-- Fotos gratuitas de Unsplash (licencia Unsplash: uso libre, sin atribución obligatoria).
+-- Se muestran desde su CDN, recortadas en cuadrado a 800 px.
+update public.productos p
+set foto_url = 'https://images.unsplash.com/' || f.foto || '?w=800&h=800&fit=crop&q=80&auto=format'
+from (values
+  ('Brownie con nuez', 'photo-1613043752483-560f9cdb034a'),
+  ('Galletas de chispas (3 pzas)', 'photo-1634188023615-7e08901193b6'),
+  ('Rebanada de pay de limón', 'photo-1543508185-225c92847541'),
+  ('Pastel por encargo', 'photo-1588195538326-c5b1e9f80a1b'),
+  ('Chilaquiles rojos con pollo', 'photo-1633372363856-f2fe2669a26e'),
+  ('Chilaquiles verdes con huevo', 'photo-1780283210587-29e03acf30d9'),
+  ('Torta de chilaquil', 'photo-1642694325494-9b3c23b80cc3'),
+  ('Sándwich de jamón y queso', 'photo-1746333372832-58df1cda4960'),
+  ('Frappé de café', 'photo-1530373239216-42518e6b4063'),
+  ('Frappé de Oreo', 'photo-1619158401201-8fa932695178'),
+  ('Agua de horchata 1 L', 'photo-1596151163116-98a5033814c2'),
+  ('Té chai helado', 'photo-1641659736749-8bbae305e475'),
+  ('Arduino Nano (compatible)', 'photo-1593059126588-42d0198f6e0e'),
+  ('Kit de resistencias (300 pzas)', 'photo-1705349428245-4d1f58c897ed'),
+  ('Protoboard 830 puntos', 'photo-1634454023167-59d99c0921a5'),
+  ('Cable USB-C 1 m', 'photo-1711056823627-64e9089d4a82'),
+  ('Pulsera tejida', 'photo-1766560360667-f96c665c63ed'),
+  ('Pin de CUCEI', 'photo-1741916541139-244d7c3a44d8'),
+  ('Llavero de resina con flores', 'photo-1725826474457-d4dc3d6d8abf'),
+  ('Asesoría de Cálculo (1 hora)', 'photo-1676302447092-14a103558511'),
+  ('Asesoría de Física (1 hora)', 'photo-1596495577886-d920f1fb7238'),
+  ('Formulario de Cálculo impreso', 'photo-1509228468518-180dd4864904'),
+  ('Sudadera vintage', 'photo-1781935673753-c2b245af6614'),
+  ('Playera de banda', 'photo-1786418288602-6d3b5530ed3e'),
+  ('Chamarra de mezclilla', 'photo-1543076447-215ad9ba6923')
+) as f(nombre, foto)
+where p.nombre = f.nombre
+  and p.tienda_id in (
+    select t.id from public.tiendas t
+    join auth.users u on u.id = t.owner_id
+    where u.email like '%@miglobo.test'
+  );
