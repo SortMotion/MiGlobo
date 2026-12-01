@@ -33,7 +33,7 @@ y aumentar las ventas de los emprendedores.
 |---|---|---|
 | 1 | **Analizar** los hábitos de compra y venta de los estudiantes emprendedores de CUCEI y los puntos del campus donde se comercia, para establecer los requerimientos funcionales y técnicos. | [`requerimientos.md`](requerimientos.md) |
 | 2 | **Diseñar** la arquitectura del sistema, el modelo de datos, la interfaz y un plano del campus con los puntos de venta, priorizando la simplicidad y el uso desde el celular. | [`arquitectura.md`](arquitectura.md) |
-| 3 | **Desarrollar e integrar** los módulos de cuentas, tiendas, catálogo, ubicación en el campus y apartados en una única aplicación multiplataforma (Android, iPhone y web). | [`../app/`](../app), [`../supabase/`](../supabase) |
+| 3 | **Desarrollar e integrar** los módulos de cuentas, tiendas, catálogo, ubicación en el campus y apartados en una única aplicación multiplataforma (Android y web). | [`../app/`](../app), [`../supabase/`](../supabase) |
 | 4 | **Evaluar** la utilidad y usabilidad mediante pruebas con estudiantes de CUCEI, para comprobar que la aplicación facilita encontrar productos y vendedores dentro del campus. | [`evaluacion.md`](evaluacion.md) |
 
 ## Cómo demostraremos que se cumplió

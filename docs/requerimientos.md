@@ -64,13 +64,13 @@ RF-16, RF-23 y RF-36. RF-53 (notificaciones) está en revisión.
 | RF-50 | comprador | ver mis apartados, su estado y poder cancelarlos | M | ✅ |
 | RF-51 | vendedor | aceptar, rechazar y marcar como entregado un apartado | M | ✅ |
 | RF-52 | vendedor | que la lista de apartados se actualice sola | D | ✅ |
-| RF-53 | vendedor | recibir una notificación cuando me apartan algo | F | 🟡 en PR #88, falta conectarlo a la app |
+| RF-53 | vendedor | recibir una notificación cuando me apartan algo | F | 🟡 hecho (#88, #104), falta confirmarlo en el celular |
 
 ## No funcionales
 
 | ID | Requerimiento |
 |---|---|
-| RNF-01 | Una sola base de código para Android, iPhone y web (Expo). |
+| RNF-01 | Una sola base de código para Android y web (Expo). |
 | RNF-02 | Cada usuario solo puede modificar su tienda, sus productos y sus apartados (RLS en todas las tablas). |
 | RNF-03 | Un vendedor nuevo abre su tienda y sube su primer producto en menos de 5 minutos. |
 | RNF-04 | Costo $0 en la etapa escolar (planes gratis de Supabase y Expo). |

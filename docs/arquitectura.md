@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-    C[Comprador] -- usa --> APP["App MiGlobo<br/>Expo: Android, iPhone, web"]
+    C[Comprador] -- usa --> APP["App MiGlobo<br/>Expo: Android y web"]
     V[Vendedor] -- usa --> APP
     APP -- "lee/escribe (RLS)" --> DB[(Supabase<br/>Postgres)]
     APP -- "rpc apartar" --> DB
@@ -17,7 +17,7 @@ flowchart LR
 
 | Pieza | Responsabilidad | Por qué esta opción |
 |---|---|---|
-| **Expo (app/)** | Todas las pantallas: catálogo, mapa, apartados y tienda del vendedor. Expo Router para la navegación. | Un solo código para Android, iPhone y web; se prueba en el celular con Expo Go sin publicar en tiendas. |
+| **Expo (app/)** | Todas las pantallas: catálogo, mapa, apartados y tienda del vendedor. Expo Router para la navegación. | Un solo código para Android y web; se prueba en el celular con Expo Go sin publicar en tiendas. |
 | **Supabase** | Postgres, login (correo + contraseña), Storage para fotos y tiempo real para los apartados. | Plan gratis, RLS para que cada quien modifique solo lo suyo, cliente oficial para React Native. |
 | **Plano de CUCEI** | Dibujo del campus con los edificios reales y 16 puntos de venta. | Sale de OpenStreetMap (licencia libre); no necesita llaves de Google Maps y se ve igual en web y celular. |
 | **WhatsApp** | Contacto directo con el vendedor (enlace `wa.me` con mensaje ya escrito). | Todos lo usan; no hace falta construir un chat propio. |

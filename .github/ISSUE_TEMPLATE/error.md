@@ -13,6 +13,6 @@ labels: bug
 
 1.
 
-**Dónde:** app en celular (Android/iPhone) · app en web · Supabase
+**Dónde:** app en celular (Android) · app en web · Supabase
 
 <!-- Capturas o el mensaje de error. Sin llaves ni datos personales. -->
