@@ -4,10 +4,12 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Text, View } from 'react-native';
 
+import { ConsejoFlotante, GuiaInicial } from '@/components/guia';
 import { useNotificaciones } from '@/lib/notificaciones';
 import { SesionProvider, useSesion } from '@/lib/sesion';
 import { faltanLlaves } from '@/lib/supabase';
 import { C } from '@/lib/tema';
+import { TutorialProvider } from '@/lib/tutorial';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -34,6 +36,10 @@ function Rutas() {
       <Stack.Screen name="producto/[id]" options={{ title: 'Producto' }} />
       <Stack.Screen name="producto/editar" options={{ presentation: 'modal', title: 'Producto' }} />
       <Stack.Screen name="qr" options={{ presentation: 'modal', title: 'Mi código QR' }} />
+      <Stack.Screen
+        name="bienvenida"
+        options={{ presentation: 'fullScreenModal', headerShown: false, gestureEnabled: false, title: 'Bienvenida' }}
+      />
     </Stack>
   );
 }
@@ -53,8 +59,14 @@ export default function Layout() {
   }
   return (
     <SesionProvider>
-      <StatusBar style="dark" />
-      <Rutas />
+      <TutorialProvider>
+        <StatusBar style="dark" />
+        <View style={{ flex: 1 }}>
+          <Rutas />
+          <ConsejoFlotante />
+        </View>
+        <GuiaInicial />
+      </TutorialProvider>
     </SesionProvider>
   );
 }

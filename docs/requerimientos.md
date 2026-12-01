@@ -17,6 +17,8 @@ RF-16, RF-23 y RF-36. RF-53 (notificaciones) está en revisión.
 | RF-01 | alumno | crear cuenta con mi nombre, carrera, correo y contraseña | M | ✅ |
 | RF-02 | alumno | entrar y que la sesión se quede guardada en mi celular | M | ✅ |
 | RF-03 | visitante | ver el catálogo y el mapa sin tener cuenta | M | ✅ |
+| RF-04 | alumno nuevo | que la primera vez una bienvenida me enseñe la app según si vengo a comprar o a vender | D | ✅ |
+| RF-05 | alumno nuevo | ver un consejo corto la primera vez que entro a cada pantalla, y poder repetir el tutorial | D | ✅ |
 
 ### Tienda
 | ID | Como… | quiero… | Prioridad | Estado |
