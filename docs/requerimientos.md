@@ -6,7 +6,7 @@ entrevistas a 3–5 emprendedores y 3–5 compradores de CUCEI (guía abajo) y a
 Prioridad: **M** = mínimo para la demo · **D** = deseable · **F** = futuro.
 
 Estado al 30 de noviembre de 2026: ✅ funciona en `main` · 🟡 a medias · ⬜ pendiente.
-Están todos los **M** y **D** menos el mini-mapa de la tienda (RF-43), y también los **F**
+Están todos los **M** y **D**, y también los **F**
 RF-16, RF-23 y RF-36. RF-53 (notificaciones) está en revisión.
 
 ## Funcionales
@@ -56,7 +56,7 @@ RF-16, RF-23 y RF-36. RF-53 (notificaciones) está en revisión.
 | RF-40 | comprador | ver un plano de CUCEI con los puntos de venta | M | ✅ |
 | RF-41 | comprador | ver cuántos vendedores hay en cada punto y quiénes son | M | ✅ |
 | RF-42 | comprador | ver también dónde suelen estar los vendedores | D | ✅ |
-| RF-43 | comprador | ver en la tienda un mini-mapa con su ubicación | M | 🟡 recuadro con pin, falta usar el plano |
+| RF-43 | comprador | ver en la tienda un mini-mapa con su ubicación | M | ✅ |
 
 ### Apartados
 | ID | Como… | quiero… | Prioridad | Estado |
