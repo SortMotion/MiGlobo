@@ -9,31 +9,39 @@ Se puede seguir usando el proyecto que ya teníamos.
    o abre el que ya existe.
 2. **Organization → Team → Invite**: agrega a los demás integrantes.
 
-## 2. Crear las tablas
+## 2. Migraciones (las tablas)
 
-**Opción fácil: SQL Editor.** Pega en *SQL Editor* y ejecuta:
+En el proyecto del equipo **las migraciones se aplican solas**: la integración de GitHub de
+Supabase corre las de `supabase/migrations/` cuando se hace merge a `main`. Nadie las pega a
+mano.
 
-1. `supabase/migrations/20261128000000_mercado_cucei.sql`
+Configuración en *Project Settings → Integrations → GitHub* (ya está así):
 
-> Si el proyecto tenía el esquema anterior (WhatsApp/n8n), esta migración **borra esas
-> tablas con sus datos** y crea las nuevas. Las cuentas de usuario se conservan.
+| Campo | Valor |
+|---|---|
+| Working directory | `.` (la carpeta que **contiene** a `supabase/`) |
+| Deploy to production | Activado |
+| Production branch name | `main` |
 
-**Opción CLI** (útil cuando haya más migraciones):
+Para agregar una migración:
 
-```bash
-npx supabase init
-```
+1. Archivo nuevo en `supabase/migrations/` con fecha y hora al inicio:
+   `20261202120000_lo_que_hace.sql`. Sin la fecha, la integración lo ignora.
+2. Súbanla en su PR. Al hacer merge, revisen en el PR que el check **Supabase Preview** salga
+   en verde, o los logs en *Branches → main → View Logs* (`Applying migration… file=…`).
 
-```bash
-npx supabase link --project-ref TU_PROJECT_REF
-```
+> **Reglas de oro**
+>
+> - Una migración que ya se corrió **no se edita**: se crea otra con fecha más reciente.
+> - **No pegarlas en el SQL Editor.** Si se pegó una a mano, la integración la vuelve a correr
+>   y truena. Si ya pasó, escríbanla para que se pueda correr dos veces (`create table if not
+>   exists`, `create or replace function`, `drop policy if exists` antes de `create policy`)
+>   o anoten su versión en `supabase_migrations.schema_migrations`.
+> - `20261128000000_mercado_cucei.sql` **borra y vuelve a crear todas las tablas**. Ya está
+>   anotada como aplicada; nunca la quiten del historial.
 
-```bash
-npx supabase db push
-```
-
-> **Regla de oro:** una migración que ya se corrió **no se edita**. Si hay que cambiar algo,
-> se crea un archivo nuevo con fecha más reciente, p. ej. `20261201120000_resenas.sql`.
+**Proyecto nuevo (desde cero):** en el *SQL Editor* corran todas las migraciones en orden de
+fecha, o liguen la integración de GitHub como en la tabla de arriba antes del primer merge.
 
 ## 3. Llaves
 
@@ -56,7 +64,8 @@ Compártanlas por un canal privado, no en el repo ni en issues.
 
 ## 5. Datos de prueba
 
-Corre `supabase/seed.sql` en el SQL Editor. Crea 7 tiendas, ~25 productos y cuentas demo
+El seed **no** lo corre la integración (en producción lo salta). Corre `supabase/seed.sql` a
+mano en el SQL Editor. Crea 7 tiendas, ~25 productos y cuentas demo
 (contraseña `demo1234`). Si quieren probar el botón de WhatsApp, antes de correrlo cambien
 `v_whatsapp text := null;` por el número de alguien del equipo. Se puede volver a correr
 para renovar los check-ins antes de la demo.
