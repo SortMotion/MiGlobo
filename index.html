@@ -108,7 +108,7 @@
   <p>Mercado Libre y Facebook Marketplace están pensados para envíos a toda la ciudad, cobran comisión y no resuelven el encuentro en persona. Faltaba una herramienta sencilla, solo para la comunidad de CUCEI, que reúna el catálogo y muestre <b>dónde encontrar a cada vendedor en ese momento</b>.</p>
 
   <h3>Objetivo general</h3>
-  <p>Desarrollar una aplicación móvil y web que, mediante un catálogo centralizado y un plano interactivo del campus, permita a los vendedores publicar productos e indicar su ubicación, y a los compradores encontrarlos, consultar la disponibilidad y apartar productos.</p>
+  <p>Desarrollar una aplicación para Android y web que, mediante un catálogo centralizado y un plano interactivo del campus, permita a los vendedores publicar productos e indicar su ubicación, y a los compradores encontrarlos, consultar la disponibilidad y apartar productos.</p>
 
   <h3>Integrantes del equipo</h3>
   <div class="rejilla">
@@ -120,7 +120,7 @@
 
 <section id="estrategias">
   <h2><small>2</small>Estrategias y algoritmos implementados</h2>
-  <p class="lead">Una sola base de código (Expo / React Native) para Android, iPhone y web, sobre Postgres en Supabase. Estas son las decisiones técnicas principales.</p>
+  <p class="lead">Una sola base de código (Expo / React Native) para Android y web, sobre Postgres en Supabase. Estas son las decisiones técnicas principales.</p>
 
   <div class="rejilla">
     <div class="tarjeta"><h4>Seguridad por fila (RLS)</h4><p>Todas las tablas tienen Row Level Security: cada usuario solo modifica su tienda, sus productos y sus apartados. La regla vive en la base, no en la app, así que ni una app modificada puede saltársela.</p></div>
@@ -219,7 +219,7 @@
 
   <h3>Conclusiones</h3>
   <ul>
-    <li>Se construyó una app funcional en Android (APK), web e iPhone (Expo Go), con catálogo, plano del campus con check-ins, apartados con control de piezas, productos por encargo, seguidores, reseñas, código QR, métricas para el vendedor y notificaciones push.</li>
+    <li>Se construyó una app funcional en Android (APK) y web, con catálogo, plano del campus con check-ins, apartados con control de piezas, productos por encargo, seguidores, reseñas, código QR, métricas para el vendedor y notificaciones push.</li>
     <li>Las mediciones respaldan las dos decisiones de diseño: el mapa con una sola consulta es mucho más rápido, y la búsqueda local no cuesta tiempo con un catálogo de este tamaño, aunque gasta más datos.</li>
     <li>La seguridad depende de la base de datos y no de la app. Esto se comprobó en las pruebas y también durante el desarrollo: una pantalla de la app parecía permitir borrar productos ajenos, pero la base lo bloqueaba (la app solo mostraba mal el resultado y ya se corrigió).</li>
     <li>Área de mejora: el peso del JavaScript de la web y paginar el catálogo cuando crezca.</li>
