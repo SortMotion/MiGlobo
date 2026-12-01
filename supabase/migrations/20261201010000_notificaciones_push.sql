@@ -1,24 +1,23 @@
 -- MiGlobo · RF-53 Notificaciones push
--- Cómo correrlo: Supabase Dashboard → SQL Editor → pegar todo y ejecutar.
 -- Es una migración nueva: no toca la de 20261128000000.
 
 -- ─── 1. Tokens de notificación de cada celular ────────────────────────
 -- Un token = un celular. Si alguien más entra en el mismo celular, el token pasa a su cuenta.
-create table public.push_tokens (
+create table if not exists public.push_tokens (
   token text primary key,
   user_id uuid not null references auth.users (id) on delete cascade,
   plataforma text,
   updated_at timestamptz not null default now()
 );
 
-create index on public.push_tokens (user_id);
+create index if not exists push_tokens_user_id_idx on public.push_tokens (user_id);
 
 -- RLS sin políticas: la app NO lee ni escribe esta tabla directo.
 -- Solo las funciones de abajo y la Edge Function (llave de servidor) pueden usarla.
 alter table public.push_tokens enable row level security;
 
 -- ─── 2. Registrar y quitar el token (lo llama la app) ─────────────────
-create function public.registrar_push_token(p_token text, p_plataforma text default null)
+create or replace function public.registrar_push_token(p_token text, p_plataforma text default null)
 returns void
 language plpgsql security definer set search_path = '' as $$
 begin
@@ -35,15 +34,15 @@ begin
 end;
 $$;
 
-create function public.quitar_push_token(p_token text)
+create or replace function public.quitar_push_token(p_token text)
 returns void
 language sql security definer set search_path = '' as $$
   delete from public.push_tokens where token = p_token and user_id = auth.uid();
 $$;
 
 -- ─── 3. Para no avisar dos veces lo mismo ─────────────────────────────
-alter table public.apartados add column avisado_at timestamptz;
-alter table public.tiendas add column avisado_campus_at timestamptz;
+alter table public.apartados add column if not exists avisado_at timestamptz;
+alter table public.tiendas add column if not exists avisado_campus_at timestamptz;
 
 -- ─── 4. Permisos ──────────────────────────────────────────────────────
 revoke execute on function public.registrar_push_token(text, text) from public, anon;
