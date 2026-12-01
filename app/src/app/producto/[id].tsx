@@ -6,6 +6,7 @@ import { Foto, TiendaFila } from '@/components/tarjetas';
 import { Boton, Campo, Cargando, Pantalla, Tarjeta, Titulo, Vacio, s } from '@/components/ui';
 import { categoria } from '@/lib/categorias';
 import { abrirWhatsapp, precio } from '@/lib/formato';
+import { enviarAviso } from '@/lib/notificaciones';
 import { useSesion } from '@/lib/sesion';
 import { supabase } from '@/lib/supabase';
 import { C } from '@/lib/tema';
@@ -44,9 +45,15 @@ export default function DetalleProducto() {
   const apartar = async () => {
     if (!session) return router.push('/login');
     setApartando(true);
-    const { error } = await supabase.rpc('apartar', { p_producto: p.id, p_cantidad: cantidad, p_nota: nota });
+    const { data, error } = await supabase.rpc('apartar', { p_producto: p.id, p_cantidad: cantidad, p_nota: nota });
     setApartando(false);
     if (error) return avisar('No se pudo apartar', error.message);
+
+    const apartadoId = typeof data === 'string' ? data : data?.id;
+    if (apartadoId) {
+      await enviarAviso('apartado', apartadoId);
+    }
+
     avisar('¡Apartado! 🎉', `${t.nombre} ya recibió tu apartado. Síguelo en la pestaña Apartados.`);
     setNota('');
     router.push('/apartados');
