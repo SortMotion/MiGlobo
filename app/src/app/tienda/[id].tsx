@@ -1,8 +1,9 @@
     import { Ionicons } from '@expo/vector-icons';
     import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-    import { useCallback, useState } from 'react';
+    import { useCallback, useEffect, useRef, useState } from 'react';
     import { Alert, Linking, Pressable, Text, View } from 'react-native';
 
+    import { Resenas } from '@/components/resenas';
     import { Foto } from '@/components/tarjetas';
     import { Boton, Cargando, InsigniaCampus, Pantalla, Tarjeta, Titulo, Vacio, s } from '@/components/ui';
     import { PUNTOS, nombrePunto } from '@/data/plano-cucei';
@@ -114,6 +115,13 @@
     const [cargando, setCargando] = useState(true);
     const [cambiandoSeguir, setCambiandoSeguir] = useState(false);
     const [error, setError] = useState('');
+    const visitaRegistradaRef = useRef<string | null>(null);
+
+    useEffect(() => {
+        if (!tienda?.id || visitaRegistradaRef.current === tienda.id) return;
+        visitaRegistradaRef.current = tienda.id;
+        void supabase.rpc('registrar_visita', { p_tienda: tienda.id, p_producto: null });
+    }, [tienda?.id]);
 
     const cargarDatos = useCallback(async () => {
         if (!tiendaId) {
@@ -337,7 +345,12 @@
             productos.map((p) => (
             <Pressable
                 key={p.id}
-                onPress={() => router.push({ pathname: '/producto/editar', params: { id: p.id } })}
+                onPress={() =>
+                router.push({
+                    pathname: tienda.owner_id === userId ? '/producto/editar' : '/producto/[id]',
+                    params: { id: p.id },
+                })
+                }
             >
                 <Tarjeta style={{ padding: 12 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -364,6 +377,8 @@
             </Pressable>
             ))
         )}
+
+        <Resenas tiendaId={tienda.id} />
         </Pantalla>
     );
     }

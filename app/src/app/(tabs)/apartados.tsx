@@ -50,7 +50,6 @@ export default function Apartados() {
     }, [cargar]),
   );
 
-  // Se actualiza solo cuando alguien aparta o cambia un estado.
   useEffect(() => {
     if (!session) return;
     const canal = supabase
@@ -121,6 +120,11 @@ export default function Apartados() {
                     ? `${a.perfiles?.nombre ?? 'Alumno'}${a.perfiles?.carrera ? ` (${a.perfiles.carrera})` : ''}`
                     : t?.nombre}
                 </Text>
+                {a.fecha_entrega && (
+                  <Text style={{ fontSize: 12, fontWeight: '700', color: C.primario }}>
+                    📅 Entrega: {a.fecha_entrega}
+                  </Text>
+                )}
                 <Text style={[s.suave, { fontSize: 12 }]}>{haceCuanto(a.created_at)}</Text>
               </View>
               <View style={{ backgroundColor: e.fondo, borderRadius: R.full, paddingHorizontal: 10, paddingVertical: 4, alignSelf: 'flex-start' }}>

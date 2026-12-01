@@ -10,7 +10,6 @@ import { nombrePunto } from '@/data/plano-cucei';
 
 import { InsigniaCampus } from './ui';
 
-// Foto real o, si no hay, un cuadro de color con el emoji de la categoría.
 export function Foto({
   url,
   cat,
@@ -63,12 +62,20 @@ export function ProductoCard({ p, tienda, ancho }: { p: Producto; tienda?: Tiend
             <Text style={st.agotadoTexto}>Quedan {p.stock}</Text>
           </View>
         )}
+        {!agotado && p.por_encargo && (p.stock == null || p.stock > 3) && (
+          <View style={[st.agotado, { backgroundColor: C.primario }]}>
+            <Text style={st.agotadoTexto}>Por encargo</Text>
+          </View>
+        )}
       </View>
       <View style={{ padding: 10, gap: 2 }}>
         <Text style={st.precio}>{precio(p.precio)}</Text>
         <Text style={st.nombre} numberOfLines={2}>
           {p.nombre}
         </Text>
+        {p.por_encargo && (
+          <Text style={{ fontSize: 11, fontWeight: '700', color: C.primario }}>Por encargo</Text>
+        )}
         {tienda && (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 }}>
             {enCampus(tienda) && <View style={st.puntoVerde} />}
@@ -107,7 +114,6 @@ export function TiendaFila({ t, derecha }: { t: Tienda; derecha?: React.ReactNod
   );
 }
 
-// Burbuja para la fila horizontal "En el campus ahora".
 export function TiendaBurbuja({ t }: { t: Tienda }) {
   return (
     <Pressable onPress={() => router.push(`/tienda/${t.id}`)} style={st.burbuja}>
