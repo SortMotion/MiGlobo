@@ -118,10 +118,14 @@ export default function MiTienda() {
   const actualizar = async (p: Producto, cambios: Partial<Producto>) => {
     const anterior = productos;
     setProductos((lista) => lista.map((x) => (x.id === p.id ? { ...x, ...cambios } : x)));
-    const { error } = await supabase.from('productos').update(cambios).eq('id', p.id);
+    // Con RLS, un UPDATE sin permiso no da error: solo afecta 0 filas. Por eso pedimos las filas de vuelta.
+    const { data, error } = await supabase.from('productos').update(cambios).eq('id', p.id).select('id');
     if (error) {
       setProductos(anterior);
       Alert.alert('Error al actualizar producto', error.message);
+    } else if (!data || data.length === 0) {
+      setProductos(anterior);
+      Alert.alert('Sin permiso', 'No tienes permiso para cambiar este producto.');
     }
   };
 
