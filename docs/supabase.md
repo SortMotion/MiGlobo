@@ -39,6 +39,9 @@ Para agregar una migración:
 >   o anoten su versión en `supabase_migrations.schema_migrations`.
 > - `20261128000000_mercado_cucei.sql` **borra y vuelve a crear todas las tablas**. Ya está
 >   anotada como aplicada; nunca la quiten del historial.
+> - Este proyecto **no da permisos de tabla solo**. Tabla nueva = `grant` para `anon` o
+>   `authenticated`, y también para `service_role` si una Edge Function la usa (la llave de
+>   servidor se salta el RLS, pero no los permisos).
 
 **Proyecto nuevo (desde cero):** en el *SQL Editor* corran todas las migraciones en orden de
 fecha, o liguen la integración de GitHub como en la tabla de arriba antes del primer merge.
