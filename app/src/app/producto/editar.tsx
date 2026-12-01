@@ -1,4 +1,4 @@
-    import { router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
     import { useEffect, useState } from 'react';
     import { Alert, Platform, Pressable, Switch, Text, View } from 'react-native';
 
@@ -32,6 +32,7 @@
     const [guardando, setGuardando] = useState(false);
     const [borrando, setBorrando] = useState(false);
     const [error, setError] = useState('');
+    const [tiendaDelProducto, setTiendaDelProducto] = useState<string | null>(null);
 
     useEffect(() => {
         if (!productoId) return;
@@ -48,6 +49,7 @@
             setError(err?.message ?? 'No se encontró el producto.');
         } else {
             const p = data as Producto;
+            setTiendaDelProducto(p.tienda_id);
             setNombre(p.nombre);
             setDescripcion(p.descripcion ?? '');
             setPrecioTexto(String(p.precio));
@@ -72,6 +74,11 @@
 
     if (!session) return null;
     if (cargandoInicial) return <Cargando />;
+
+    // Producto de otra tienda: no es tuyo, así que te mandamos a su página para apartarlo.
+    if (editando && tiendaDelProducto && tiendaDelProducto !== miTienda?.id) {
+        return <Redirect href={`/producto/${productoId}`} />;
+    }
 
     if (!miTienda && !editando) {
         return (
@@ -126,13 +133,21 @@
         };
 
         setGuardando(true);
-        const { error: err } =
-        editando && productoId
-            ? await supabase.from('productos').update(datos).eq('id', productoId)
-            : await supabase.from('productos').insert({ ...datos, tienda_id: miTienda!.id });
+        if (editando && productoId) {
+        // Con RLS, un UPDATE sin permiso no da error: solo afecta 0 filas. Por eso pedimos las filas de vuelta.
+        const { data, error: err } = await supabase
+            .from('productos')
+            .update(datos)
+            .eq('id', productoId)
+            .select('id');
         setGuardando(false);
-
         if (err) return setError(err.message);
+        if (!data || data.length === 0) return setError('No tienes permiso para cambiar este producto.');
+        } else {
+        const { error: err } = await supabase.from('productos').insert({ ...datos, tienda_id: miTienda!.id });
+        setGuardando(false);
+        if (err) return setError(err.message);
+        }
         router.back();
     };
 
@@ -140,9 +155,15 @@
         if (!productoId) return;
         setError('');
         setBorrando(true);
-        const { error: err } = await supabase.from('productos').delete().eq('id', productoId);
+        // Con RLS, un DELETE sin permiso no da error: solo afecta 0 filas. Por eso pedimos las filas de vuelta.
+        const { data, error: err } = await supabase
+        .from('productos')
+        .delete()
+        .eq('id', productoId)
+        .select('id');
         setBorrando(false);
         if (err) return setError(err.message);
+        if (!data || data.length === 0) return setError('No tienes permiso para borrar este producto.');
         router.back();
     };
 
