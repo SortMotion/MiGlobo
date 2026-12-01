@@ -5,6 +5,7 @@ import { Alert, Platform, RefreshControl, Text, View } from 'react-native';
 import { Foto } from '@/components/tarjetas';
 import { Boton, Chip, Pantalla, Tarjeta, Vacio, s } from '@/components/ui';
 import { nombrePunto } from '@/data/plano-cucei';
+import { avisar } from '@/lib/avisos';
 import { abrirWhatsapp, enCampus, haceCuanto, precio } from '@/lib/formato';
 import { useSesion } from '@/lib/sesion';
 import { supabase } from '@/lib/supabase';
@@ -63,7 +64,7 @@ export default function Apartados() {
 
   const cambiar = async (id: string, estado: EstadoApartado) => {
     const { error } = await supabase.from('apartados').update({ estado }).eq('id', id);
-    if (error) Alert.alert('No se pudo actualizar', error.message);
+    if (error) avisar('No se pudo actualizar', error.message);
     cargar();
   };
 

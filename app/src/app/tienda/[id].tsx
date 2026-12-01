@@ -1,13 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
     import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
     import { useCallback, useEffect, useRef, useState } from 'react';
-    import { Alert, Linking, Pressable, Text, View } from 'react-native';
+    import { Alert, Linking, Platform, Pressable, Text, View } from 'react-native';
 
     import { PlanoCampus } from '@/components/plano-campus';
     import { Resenas } from '@/components/resenas';
     import { Foto } from '@/components/tarjetas';
     import { Boton, Cargando, InsigniaCampus, Pantalla, Tarjeta, Titulo, Vacio, s } from '@/components/ui';
     import { nombrePunto } from '@/data/plano-cucei';
+    import { avisar } from '@/lib/avisos';
     import { CATEGORIAS, METODOS_PAGO } from '@/lib/categorias';
     import { enCampus, hora, limpiarWhatsapp, precio } from '@/lib/formato';
     import { useSesion } from '@/lib/sesion';
@@ -80,7 +81,8 @@ import { Ionicons } from '@expo/vector-icons';
         ]);
 
         if (tiendaErr || !tiendaData) {
-        setError(tiendaErr?.message ?? 'No se pudo cargar la tienda.');
+        if (tiendaErr) console.warn('Error al cargar la tienda:', tiendaErr.message);
+        setError('No pudimos cargar esta tienda. Intenta otra vez.');
         setCargando(false);
         return;
         }
@@ -113,6 +115,11 @@ import { Ionicons } from '@expo/vector-icons';
     const toggleSeguir = async () => {
         if (!tiendaId) return;
         if (!session?.user?.id) {
+        // Alert.alert con botones no funciona en la web: ahí mandamos directo a Entrar.
+        if (Platform.OS === 'web') {
+            router.push('/login');
+            return;
+        }
         Alert.alert('Inicia sesión', 'Necesitas una cuenta para seguir tiendas.', [
             { text: 'Cancelar', style: 'cancel' },
             { text: 'Entrar', onPress: () => router.push('/login') },
@@ -129,7 +136,7 @@ import { Ionicons } from '@expo/vector-icons';
             .eq('user_id', session.user.id);
         setCambiandoSeguir(false);
         if (err) {
-            Alert.alert('Error', err.message);
+            avisar('Error', err.message);
             return;
         }
         setSiguiendo(false);
@@ -140,7 +147,7 @@ import { Ionicons } from '@expo/vector-icons';
             .insert({ tienda_id: tiendaId });
         setCambiandoSeguir(false);
         if (err) {
-            Alert.alert('Error', err.message);
+            avisar('Error', err.message);
             return;
         }
         setSiguiendo(true);
@@ -154,7 +161,7 @@ import { Ionicons } from '@expo/vector-icons';
         const url = `https://wa.me/${numero}`;
         const puede = await Linking.canOpenURL(url);
         if (!puede) {
-        Alert.alert('No se pudo abrir WhatsApp', `Número: ${rawTelefono}`);
+        avisar('No se pudo abrir WhatsApp', `Número: ${rawTelefono}`);
         return;
         }
         await Linking.openURL(url);
