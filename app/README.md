@@ -1,6 +1,6 @@
 # MiGlobo · App
 
-App en Expo (React Native + Expo Router) para Android, iPhone y web.
+App en Expo (React Native + Expo Router) para Android y web.
 Cómo correrla: [README principal](../README.md). Arquitectura: [`docs/arquitectura.md`](../docs/arquitectura.md).
 
 ```bash

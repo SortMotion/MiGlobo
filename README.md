@@ -1,11 +1,28 @@
 # MiGlobo
 
-Aplicación (Android, iPhone y web) para los estudiantes emprendedores de CUCEI: **un
+Aplicación (Android y web) para los estudiantes emprendedores de CUCEI: **un
 mercado del campus** donde cada quien sube sus productos y los compradores ven qué se
 vende, quién lo vende y **dónde encontrarle ahora mismo** en un plano de CUCEI.
 
-Proyecto final · Equipo: Andy, Diego y Adriel.
+Proyecto final · Equipo SortMotion: Adriel Ordaz, Andy Plaza y Diego Hernández.
 El planteamiento y los objetivos están en [`docs/planteamiento.md`](docs/planteamiento.md).
+
+## Entrega final
+
+| Qué | Dónde |
+|---|---|
+| App web (sin cuenta) | https://miglobo.expo.app |
+| APK para Android | Liga de descarga en el issue [#54](https://github.com/SortMotion/MiGlobo/issues/54) |
+| Reporte técnico, mediciones y evidencias | https://sortmotion.github.io/MiGlobo/ |
+| Reporte en PDF | https://sortmotion.github.io/MiGlobo/MiGlobo-reporte-final.pdf |
+
+Resultados principales, medidos contra el sistema en producción (30 repeticiones por caso):
+
+- **Mapa:** una sola consulta es **16.3 veces más rápida** que una consulta por punto (83 ms contra 1,350 ms).
+- **Búsqueda:** filtrar en el servidor descarga **20 veces menos datos**, con casi el mismo tiempo.
+- **Seguridad:** **11 de 11** casos de prueba superados (RLS).
+
+Por ahora la app está disponible para **Android y web**.
 
 ## Cómo está armado
 
