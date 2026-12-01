@@ -11,9 +11,11 @@ type Props = {
   onSelect?: (id: string) => void;
   // Mostrar solo estos puntos (por ejemplo, el de una tienda).
   soloPuntos?: string[];
+  // Solo con un único punto: true (por defecto) lo pinta verde (en el campus ahora); false, morado (punto habitual).
+  activo?: boolean;
 };
 
-export function PlanoCampus({ conteo = {}, seleccionado, onSelect, soloPuntos }: Props) {
+export function PlanoCampus({ conteo = {}, seleccionado, onSelect, soloPuntos, activo = true }: Props) {
   const puntos = soloPuntos ? PUNTOS.filter((p) => soloPuntos.includes(p.id)) : PUNTOS;
   // Si se muestra un solo punto, se acerca la vista alrededor de él.
   const unico = soloPuntos?.length === 1 ? puntos[0] : null;
@@ -51,7 +53,7 @@ export function PlanoCampus({ conteo = {}, seleccionado, onSelect, soloPuntos }:
         {puntos.map((p) => {
           const n = conteo[p.id] ?? 0;
           const sel = seleccionado === p.id || !!unico;
-          const color = n > 0 || unico ? C.verde : C.primario;
+          const color = unico ? (activo ? C.verde : C.primario) : n > 0 ? C.verde : C.primario;
           return (
             <G key={p.id}>
               {sel && <Circle cx={p.x} cy={p.y} r={20} fill={color} opacity={0.2} />}

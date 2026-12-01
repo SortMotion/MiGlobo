@@ -1,12 +1,13 @@
-    import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
     import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
     import { useCallback, useEffect, useRef, useState } from 'react';
     import { Alert, Linking, Pressable, Text, View } from 'react-native';
 
+    import { PlanoCampus } from '@/components/plano-campus';
     import { Resenas } from '@/components/resenas';
     import { Foto } from '@/components/tarjetas';
     import { Boton, Cargando, InsigniaCampus, Pantalla, Tarjeta, Titulo, Vacio, s } from '@/components/ui';
-    import { PUNTOS, nombrePunto } from '@/data/plano-cucei';
+    import { nombrePunto } from '@/data/plano-cucei';
     import { CATEGORIAS, METODOS_PAGO } from '@/lib/categorias';
     import { enCampus, hora, limpiarWhatsapp, precio } from '@/lib/formato';
     import { useSesion } from '@/lib/sesion';
@@ -14,89 +15,23 @@
     import { C } from '@/lib/tema';
     import type { Producto, Tienda } from '@/lib/tipos';
 
-    type PuntoMapa = {
-    id: string;
-    nombre: string;
-    x?: number;
-    y?: number;
-    lat?: number;
-    lng?: number;
-    };
-
     function MiniMapa({ puntoId, activo }: { puntoId: string | null; activo: boolean }) {
-    const puntosLista = PUNTOS as unknown as PuntoMapa[];
-    const seleccionado = puntosLista.find((p) => p.id === puntoId) ?? null;
-
-    const tieneCoordenadasXY =
-        seleccionado != null &&
-        typeof seleccionado.x === 'number' &&
-        typeof seleccionado.y === 'number';
+    if (!puntoId) {
+        return <Text style={s.suave}>El vendedor aún no define un punto.</Text>;
+    }
 
     return (
-        <View
-        style={{
-            height: 150,
-            borderRadius: 12,
-            backgroundColor: C.tarjeta,
-            borderWidth: 1,
-            borderColor: C.borde,
-            padding: 10,
-            justifyContent: 'space-between',
-            overflow: 'hidden',
-        }}
-        >
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Text style={[s.suave, { fontWeight: '700' }]}>Plano CUCEI</Text>
-            <Text style={[s.suave, { fontSize: 12 }]}>
-            {seleccionado ? seleccionado.nombre : 'Sin punto asignado'}
-            </Text>
+        <View style={{ gap: 8 }}>
+        {/* Ancho máximo para que el plano mida ~220 px de alto en el celular y no se haga enorme en la web. */}
+        <View style={{ width: '100%', maxWidth: 300, alignSelf: 'center' }}>
+            <PlanoCampus soloPuntos={[puntoId]} activo={activo} />
         </View>
-
-        <View
-            style={{
-            flex: 1,
-            marginVertical: 6,
-            borderRadius: 8,
-            backgroundColor: C.primarioSuave,
-            position: 'relative',
-            justifyContent: 'center',
-            alignItems: 'center',
-            }}
-        >
-            {tieneCoordenadasXY ? (
-            <View
-                style={{
-                position: 'absolute',
-                left: `${Math.min(90, Math.max(10, seleccionado.x!))}%`,
-                top: `${Math.min(85, Math.max(15, seleccionado.y!))}%`,
-                transform: [{ translateX: -12 }, { translateY: -12 }],
-                alignItems: 'center',
-                }}
-            >
-                <Ionicons
-                name="location"
-                size={24}
-                color={activo ? C.verde : C.primario}
-                />
-            </View>
-            ) : (
-            <View style={{ alignItems: 'center', gap: 4, paddingHorizontal: 12 }}>
-                <Ionicons
-                name="map-outline"
-                size={24}
-                color={seleccionado ? (activo ? C.verde : C.primario) : C.textoSuave}
-                />
-                <Text style={[s.suave, { textAlign: 'center', fontSize: 12 }]}>
-                {seleccionado
-                    ? `${seleccionado.nombre} (${activo ? 'Ubicación actual' : 'Punto habitual'})`
-                    : 'El vendedor aún no define un punto en el plano.'}
-                </Text>
-            </View>
-            )}
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+            <Ionicons name="location" size={16} color={activo ? C.verde : C.primario} />
+            <Text style={[s.texto, { fontWeight: '700' }]}>{nombrePunto(puntoId)}</Text>
         </View>
-
-        <Text style={[s.suave, { fontSize: 11 }]}>
-            {activo ? 'Marcador en tiempo real por check-in' : 'Referencia de ubicación en campus'}
+        <Text style={[s.suave, { textAlign: 'center', fontSize: 12 }]}>
+            {activo ? 'Ubicación actual (check-in activo)' : 'Punto habitual'}
         </Text>
         </View>
     );
