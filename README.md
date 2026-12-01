@@ -23,8 +23,9 @@ Arquitectura completa: [`docs/arquitectura.md`](docs/arquitectura.md).
 Requisitos: Node 22 o más nuevo, Git, una cuenta en [Supabase](https://supabase.com) (gratis)
 y la app **Expo Go** en tu celular.
 
-1. **Base de datos.** Un solo integrante corre la migración en Supabase. Los demás usan las
-   mismas llaves. Pasos: [`docs/supabase.md`](docs/supabase.md).
+1. **Base de datos.** El proyecto de Supabase del equipo ya está listo: las migraciones se
+   aplican solas al hacer merge a `main`. Solo pide las llaves a quien administra el
+   proyecto. Detalles: [`docs/supabase.md`](docs/supabase.md).
 2. **App:**
 
    ```bash
@@ -38,9 +39,20 @@ y la app **Expo Go** en tu celular.
    para abrirla en el navegador. Crea una cuenta y luego tu tienda.
 3. **Datos de prueba (opcional):** corre [`supabase/seed.sql`](supabase/seed.sql) en el SQL Editor.
    Crea tiendas y cuentas demo con contraseña `demo1234`.
-4. **APK y versión web:** [`docs/publicar.md`](docs/publicar.md).
+4. **Versión web:** https://miglobo.expo.app
+5. **APK para Android:** lo compila Andy en su cuenta de Expo; la liga de descarga va en el
+   issue #54. Cómo se genera: [`docs/publicar.md`](docs/publicar.md).
 
-5. **Versión web:** https://miglobo.expo.app
+## Qué hace hoy
+
+Estado de cada requerimiento: [`docs/requerimientos.md`](docs/requerimientos.md).
+
+- **Comprar:** catálogo con búsqueda y categorías, quién está en el campus ahora, apartar con
+  cantidad y nota (y fecha de entrega en productos por encargo), WhatsApp con mensaje listo.
+- **Vender:** abrir tu tienda, check-in “Estoy aquí”, productos con foto y piezas, agotado
+  con un toque, apartados que se actualizan solos, código QR y métricas de la semana.
+- **Campus:** plano de CUCEI con los 16 puntos de venta y dónde suele estar cada vendedor.
+- **Comunidad:** seguir tiendas y reseñas con estrellas de quien ya compró.
 
 ## Cómo trabajamos
 

@@ -21,37 +21,40 @@ Puntos de esfuerzo: 1 = un rato · 2 = medio día · 3 = un día.
 
 ## Base de la app y compras · Adriel
 
-- [ ] #50 Base de la app en Expo: navegación, sesión y login
-- [ ] #51 RF-30 Inicio: catálogo, búsqueda y “En el campus ahora”
-- [ ] #52 RF-34 Detalle de producto y apartar
-- [ ] #53 RF-50 Apartados del comprador y del vendedor
-- [ ] #54 Generar el APK para Android
+- [x] #50 Base de la app en Expo: navegación, sesión y login
+- [x] #51 RF-30 Inicio: catálogo, búsqueda y “En el campus ahora”
+- [x] #52 RF-34 Detalle de producto y apartar
+- [x] #53 RF-50 Apartados del comprador y del vendedor
+- [x] #54 Generar el APK para Android (lo compiló Andy en su cuenta de Expo)
 
 ## Supabase y mapa · Andy
 
-- [ ] #55 Esquema de Supabase: tablas, RLS, fotos y función apartar
-- [ ] #56 Datos demo: tiendas, productos y cuentas de prueba
-- [ ] #57 RF-40 Plano de CUCEI con puntos de venta
-- [ ] #58 RF-41 Pestaña Mapa: quién está en CUCEI ahora
-- [ ] #59 Publicar la versión web
+- [x] #55 Esquema de Supabase: tablas, RLS, fotos y función apartar
+- [x] #56 Datos demo: tiendas, productos y cuentas de prueba
+- [x] #57 RF-40 Plano de CUCEI con puntos de venta
+- [x] #58 RF-41 Pestaña Mapa: quién está en CUCEI ahora
+- [x] #59 Publicar la versión web
 
 ## Tienda del vendedor · Diego
 
-- [ ] #60 RF-10 Mi tienda: abrir, editar y check-in “Estoy aquí”
-- [ ] #61 RF-20 Crear, editar y borrar productos
-- [ ] #62 RF-32 Página pública de la tienda
-- [ ] #63 RF-15 Código QR de la tienda
-- [ ] #64 Ícono, splash y nombre de la app
+- [x] #60 RF-10 Mi tienda: abrir, editar y check-in “Estoy aquí”
+- [x] #61 RF-20 Crear, editar y borrar productos
+- [x] #62 RF-32 Página pública de la tienda
+- [x] #63 RF-15 Código QR de la tienda
+- [x] #64 Ícono, splash y nombre de la app
 
 ## Todos
 
 - [ ] #65 Probar la app completa y ensayar la demo
 
-## Después de la entrega
+## Extras que se adelantaron
 
-- Adriel: #66 RF-36 reseñas y calificación
-- Andy: #67 RF-53 notificaciones push
-- Diego: #68 RF-23 pedidos por encargo, #69 RF-16 estadísticas para el vendedor
+Estaban planeados para después de la entrega, pero ya entraron:
+
+- [x] #66 RF-36 Reseñas y calificación de tiendas · Adriel
+- [x] #68 RF-23 Pedidos por encargo con fecha de entrega · Diego (+ selector de fecha, Adriel)
+- [x] #69 RF-16 Estadísticas para el vendedor · Diego
+- [ ] #67 RF-53 Notificaciones push · Andy (PR #88 abierto: falta conectarlo a la app y un APK nuevo)
 
 ## Dependencias a cuidar
 
