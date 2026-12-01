@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiGlobo · Reporte técnico del proyecto final</title>
+<meta name="description" content="Reporte, resultados y evidencias de MiGlobo, el mercado de emprendedores de CUCEI.">
+<style>
+  :root {
+    --tinta: #1f1d2b; --suave: #5d5a6e; --linea: #e4e1ee; --fondo: #faf9fd; --papel: #ffffff;
+    --morado: #4338ca; --morado-suave: #eef2ff; --verde: #15803d; --verde-suave: #dcfce7;
+    --naranja: #c2410c; --naranja-suave: #ffedd5; --rojo: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tinta); background: var(--fondo); }
+  a { color: var(--morado); }
+  header.portada { background: var(--morado); color: #fff; padding: 56px 20px 40px; }
+  header.portada .caja { max-width: 980px; margin: 0 auto; }
+  header.portada h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 6px; letter-spacing: -0.02em; }
+  header.portada p { margin: 0; max-width: 680px; opacity: .92; font-size: 1.1rem; }
+  .etiqueta { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .85; margin-bottom: 10px; }
+  .botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .botones a { background: #fff; color: var(--morado); text-decoration: none; font-weight: 700; padding: 10px 16px; border-radius: 999px; }
+  .botones a.sec { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.7); }
+  nav.indice { position: sticky; top: 0; z-index: 5; background: rgba(250,249,253,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--linea); }
+  nav.indice .caja { max-width: 980px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 16px; overflow-x: auto; white-space: nowrap; font-size: .92rem; }
+  nav.indice a { text-decoration: none; color: var(--suave); font-weight: 600; }
+  nav.indice a:hover { color: var(--morado); }
+  main { max-width: 980px; margin: 0 auto; padding: 8px 20px 60px; }
+  section { padding: 36px 0 8px; border-bottom: 1px solid var(--linea); }
+  section:last-of-type { border-bottom: 0; }
+  h2 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 small { display: block; font-size: .8rem; font-weight: 700; color: var(--morado); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+  h3 { font-size: 1.15rem; margin: 26px 0 6px; }
+  p.lead { color: var(--suave); margin-top: 4px; }
+  .rejilla { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 16px 0; }
+  .tarjeta { background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; padding: 16px 18px; }
+  .tarjeta h4 { margin: 0 0 4px; font-size: 1.02rem; }
+  .tarjeta p { margin: 0; color: var(--suave); font-size: .95rem; }
+  .tarjeta .gh { font-size: .85rem; color: var(--suave); }
+  .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 18px 0; }
+  .kpi { background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; padding: 14px 16px; }
+  .kpi b { display: block; font-size: 1.8rem; line-height: 1.1; letter-spacing: -0.02em; }
+  .kpi span { color: var(--suave); font-size: .88rem; }
+  .tabla { overflow-x: auto; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; font-size: .94rem; }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th { background: var(--morado-suave); font-size: .85rem; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  .ok { color: var(--verde); font-weight: 700; }
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+  .pill.a { background: var(--naranja-suave); color: var(--naranja); }
+  .pill.b { background: var(--morado-suave); color: var(--morado); }
+  .pill.v { background: var(--verde-suave); color: var(--verde); }
+  .grafica { background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; padding: 16px; margin: 14px 0; }
+  .grafica h4 { margin: 0 0 2px; }
+  .grafica p { margin: 0 0 8px; color: var(--suave); font-size: .9rem; }
+  .grafica svg { width: 100%; height: auto; display: block; }
+  .leyenda { display: flex; gap: 16px; font-size: .85rem; color: var(--suave); margin-top: 6px; flex-wrap: wrap; }
+  .leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .nota { background: var(--naranja-suave); border-left: 4px solid var(--naranja); padding: 12px 16px; border-radius: 8px; margin: 16px 0; }
+  .conclusion { background: var(--morado-suave); border-left: 4px solid var(--morado); padding: 12px 16px; border-radius: 8px; margin: 14px 0; }
+  .capturas { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 16px 0; }
+  .capturas figure { margin: 0; background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; padding: 10px; text-align: center; }
+  .capturas img { width: 100%; max-width: 220px; border-radius: 8px; border: 1px solid var(--linea); }
+  .capturas figcaption { font-size: .88rem; color: var(--suave); margin-top: 6px; }
+  ol.linea { list-style: none; padding: 0; margin: 14px 0; border-left: 2px solid var(--linea); }
+  ol.linea li { position: relative; padding: 0 0 14px 18px; }
+  ol.linea li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--morado); }
+  ol.linea b { display: block; }
+  ol.linea span { color: var(--suave); font-size: .93rem; }
+  code { background: #f1effa; padding: 1px 5px; border-radius: 5px; font-size: .9em; }
+  footer { text-align: center; color: var(--suave); font-size: .88rem; padding: 30px 20px 50px; }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="caja">
+    <span class="etiqueta">Proyecto final · Reporte técnico y evidencias</span>
+    <h1>MiGlobo</h1>
+    <p>Un mercado digital para los estudiantes emprendedores de CUCEI (Universidad de Guadalajara): catálogo de productos, plano del campus con quién está vendiendo ahora y apartados que se pagan en persona.</p>
+    <div class="botones">
+      <a href="https://miglobo.expo.app" target="_blank" rel="noopener">Abrir la app (web)</a>
+      <a class="sec" href="https://github.com/SortMotion/MiGlobo" target="_blank" rel="noopener">Repositorio en GitHub</a>
+    </div>
+  </div>
+</header>
+
+<nav class="indice"><div class="caja">
+  <a href="#problema">Problema y equipo</a>
+  <a href="#estrategias">Estrategias</a>
+  <a href="#metodologia">Metodología</a>
+  <a href="#resultados">Resultados</a>
+  <a href="#comparacion">Comparación y conclusiones</a>
+  <a href="#enlaces">Enlaces</a>
+  <a href="#evidencias">Evidencias</a>
+</div></nav>
+
+<main>
+
+<section id="problema">
+  <h2><small>1</small>Problema</h2>
+  <p>Cada vez más estudiantes de CUCEI venden dentro del campus: postres, desayunos, bebidas, ropa de segunda mano, accesorios, componentes electrónicos y asesorías. La difusión depende de historias de Instagram, grupos de WhatsApp y el boca a boca, y el punto de venta cambia cada día según el horario de clases. Por eso los compradores no saben qué se vende ni quién lo vende, no encuentran al vendedor en un campus de más de 30 módulos y llegan cuando el producto ya se agotó. Mientras tanto, el emprendedor repite precios, fotos y “¿dónde estás?” en cada chat.</p>
+  <p>Mercado Libre y Facebook Marketplace están pensados para envíos a toda la ciudad, cobran comisión y no resuelven el encuentro en persona. Faltaba una herramienta sencilla, solo para la comunidad de CUCEI, que reúna el catálogo y muestre <b>dónde encontrar a cada vendedor en ese momento</b>.</p>
+
+  <h3>Objetivo general</h3>
+  <p>Desarrollar una aplicación móvil y web que, mediante un catálogo centralizado y un plano interactivo del campus, permita a los vendedores publicar productos e indicar su ubicación, y a los compradores encontrarlos, consultar la disponibilidad y apartar productos.</p>
+
+  <h3>Integrantes del equipo</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Adriel Ordaz</h4><p class="gh">GitHub: ByiDray</p><p>Base de la app, catálogo y búsqueda, detalle de producto, apartados, reseñas, bienvenida y tutorial, documentación.</p></div>
+    <div class="tarjeta"><h4>Andy Plaza</h4><p class="gh">GitHub: andyPlazaCardenas</p><p>Base de datos y seguridad en Supabase, plano de CUCEI y mapa, notificaciones push, versión web y APK.</p></div>
+    <div class="tarjeta"><h4>Diego Hernández</h4><p class="gh">GitHub: diegohdez100106-ya</p><p>Tienda del vendedor, check-in y fotos, alta y edición de productos, página de tienda, QR, productos por encargo y métricas.</p></div>
+  </div>
+</section>
+
+<section id="estrategias">
+  <h2><small>2</small>Estrategias y algoritmos implementados</h2>
+  <p class="lead">Una sola base de código (Expo / React Native) para Android, iPhone y web, sobre Postgres en Supabase. Estas son las decisiones técnicas principales.</p>
+
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Seguridad por fila (RLS)</h4><p>Todas las tablas tienen Row Level Security: cada usuario solo modifica su tienda, sus productos y sus apartados. La regla vive en la base, no en la app, así que ni una app modificada puede saltársela.</p></div>
+    <div class="tarjeta"><h4>Apartado atómico</h4><p>La función <code>apartar()</code> bloquea la fila del producto (<code>SELECT … FOR UPDATE</code>), valida las piezas, la fecha de entrega y que no sea tu propia tienda, y descuenta el stock en la misma transacción. Dos personas no pueden apartar la última pieza a la vez.</p></div>
+    <div class="tarjeta"><h4>Ubicación por puntos fijos</h4><p>En lugar de GPS, el vendedor hace check-in en uno de 16 puntos del plano (sacados de OpenStreetMap) con hora de vencimiento (<code>en_campus_hasta</code>). Es más claro dentro del campus, cuida la privacidad y no gasta batería.</p></div>
+    <div class="tarjeta"><h4>Mapa en una sola consulta</h4><p>“¿Quién está en CUCEI?” pide en una sola consulta las tiendas con check-in vigente y las agrupa por punto en el celular. La alternativa, una consulta por punto, se midió y se descartó (ver resultados).</p></div>
+    <div class="tarjeta"><h4>Búsqueda en el celular</h4><p>El catálogo se descarga una vez y la búsqueda y los filtros por categoría y “disponible ahora” se aplican en el celular, sin esperar a la red en cada letra. Se comparó contra filtrar en el servidor.</p></div>
+    <div class="tarjeta"><h4>Avisos sin duplicados</h4><p>Una Edge Function manda las notificaciones push por Expo. Para no avisar dos veces, “reclama” el aviso con un <code>UPDATE … WHERE avisado_at IS NULL</code> atómico, solo avisa de apartados de los últimos 10 minutos y limita a uno por hora el aviso de “llegó al campus”.</p></div>
+  </div>
+</section>
+
+<section id="metodologia">
+  <h2><small>3</small>Metodología experimental</h2>
+  <p class="lead">Las mediciones se hicieron contra el sistema real en producción (Supabase, plan gratuito, y la web publicada en Expo Hosting), con un script en Node 22 que usa la misma API REST que la app.</p>
+
+  <div class="tabla"><table>
+    <tr><th>Parámetro</th><th>Valor</th></tr>
+    <tr><td>Fecha de la medición</td><td id="m-fecha"></td></tr>
+    <tr><td>Repeticiones por caso</td><td id="m-n"></td></tr>
+    <tr><td>Datos en la base</td><td id="m-datos"></td></tr>
+    <tr><td>Cliente</td><td>Laptop en Guadalajara, red doméstica, Node 22 (<code>fetch</code>), la misma llave pública que usa la app</td></tr>
+    <tr><td>Tiempo medido</td><td>De que se manda la petición a que se tiene el resultado listo (incluye red, base de datos y, en el enfoque A, el filtrado local)</td></tr>
+  </table></div>
+
+  <h3>Métricas</h3>
+  <div class="tabla"><table>
+    <tr><th>Métrica</th><th>Qué indica</th></tr>
+    <tr><td>Latencia media, mediana y p95 (ms)</td><td>Qué tan rápido responde. El p95 es el tiempo que no se rebasa en el 95 % de las veces.</td></tr>
+    <tr><td>Bytes transferidos</td><td>Cuántos datos móviles gasta el usuario.</td></tr>
+    <tr><td>Casos de prueba superados</td><td>Si la seguridad se comporta como se diseñó.</td></tr>
+    <tr><td>Tamaño de la web</td><td>Peso del HTML y del JavaScript que descarga el navegador.</td></tr>
+  </table></div>
+
+  <h3>Casos de prueba</h3>
+  <div class="tabla"><table>
+    <tr><th>Experimento</th><th>Enfoque A</th><th>Enfoque B</th></tr>
+    <tr><td><b>E1 · Búsqueda</b> con 3 palabras reales del catálogo: “brownie”, “frappé”, “arduino”</td><td><span class="pill a">A</span> Descargar todo el catálogo y filtrar en el celular <i>(implementado)</i></td><td><span class="pill b">B</span> Filtrar en el servidor con <code>ILIKE</code> y descargar solo lo que coincide</td></tr>
+    <tr><td><b>E2 · Mapa</b> “¿quién está en el campus ahora?”</td><td><span class="pill a">A</span> Una consulta por cada uno de los 16 puntos</td><td><span class="pill b">B</span> Una sola consulta y agrupar por punto en el celular <i>(implementado)</i></td></tr>
+    <tr><td><b>E3 · Seguridad</b>: 11 intentos de acceso como visitante, como alumno y como dueño</td><td colspan="2">Se compara el resultado obtenido contra el esperado (permitido / bloqueado)</td></tr>
+    <tr><td><b>E4 · Web publicada</b>: 30 cargas de <code>miglobo.expo.app</code></td><td colspan="2">Tiempo de descarga del HTML y peso total del JavaScript</td></tr>
+  </table></div>
+  <p>Antes de cada serie se hizo una petición de calentamiento que no se cuenta. Las pruebas de seguridad usan las cuentas de prueba del archivo <code>supabase/seed.sql</code>, y la prueba de “dueño cambia su producto” escribe el mismo valor que ya tenía, para no alterar los datos.</p>
+</section>
+
+<section id="resultados">
+  <h2><small>4</small>Resultados de las mediciones</h2>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h3>E1 · Búsqueda en el catálogo</h3>
+  <div class="grafica">
+    <h4>Latencia media por búsqueda (ms)</h4>
+    <p>Menos es mejor. Con 27 productos los dos enfoques tardan casi lo mismo.</p>
+    <div id="g-busqueda-t"></div>
+    <div class="leyenda"><span><i style="background:#ea7a2f"></i>A · filtrar en el celular</span><span><i style="background:#4338ca"></i>B · filtrar en el servidor</span></div>
+  </div>
+  <div class="grafica">
+    <h4>Datos descargados por búsqueda (KB)</h4>
+    <p>Aquí sí hay diferencia: A siempre descarga el catálogo completo.</p>
+    <div id="g-busqueda-b"></div>
+    <div class="leyenda"><span><i style="background:#ea7a2f"></i>A · filtrar en el celular</span><span><i style="background:#4338ca"></i>B · filtrar en el servidor</span></div>
+  </div>
+  <div class="tabla"><table id="t-busqueda"></table></div>
+
+  <h3>E2 · Mapa “¿quién está en el campus?”</h3>
+  <div class="grafica">
+    <h4>Latencia media (ms)</h4>
+    <p>Hacer 16 consultas seguidas suma 16 viajes de ida y vuelta al servidor.</p>
+    <div id="g-mapa"></div>
+  </div>
+  <div class="tabla"><table id="t-mapa"></table></div>
+
+  <h3>E3 · Casos de prueba de seguridad</h3>
+  <div class="tabla"><table id="t-casos"></table></div>
+
+  <h3>E4 · Web publicada</h3>
+  <div class="tabla"><table id="t-web"></table></div>
+</section>
+
+<section id="comparacion">
+  <h2><small>5</small>Comparación de enfoques y conclusiones</h2>
+
+  <h3>Búsqueda: filtrar en el celular (A) contra filtrar en el servidor (B)</h3>
+  <p id="c-busqueda"></p>
+  <div class="conclusion"><b>Decisión:</b> mantener A mientras el catálogo sea del tamaño de CUCEI (decenas o pocos cientos de productos). Permite buscar mientras se escribe y combinar filtros sin esperar a la red. Si el catálogo crece mucho, conviene pasar a B (con paginación), porque A crece en datos móviles con cada producto nuevo y B no.</div>
+
+  <h3>Mapa: 16 consultas (A) contra una consulta (B)</h3>
+  <p id="c-mapa"></p>
+  <div class="conclusion"><b>Decisión:</b> B, que es lo que usa la app. En este caso el número de viajes al servidor pesa mucho más que la cantidad de datos.</div>
+
+  <h3>Seguridad</h3>
+  <p id="c-seguridad"></p>
+
+  <h3>Web</h3>
+  <p id="c-web"></p>
+
+  <h3>Conclusiones</h3>
+  <ul>
+    <li>Se construyó una app funcional en Android (APK), web e iPhone (Expo Go), con catálogo, plano del campus con check-ins, apartados con control de piezas, productos por encargo, seguidores, reseñas, código QR, métricas para el vendedor y notificaciones push.</li>
+    <li>Las mediciones respaldan las dos decisiones de diseño: el mapa con una sola consulta es mucho más rápido, y la búsqueda local no cuesta tiempo con un catálogo de este tamaño, aunque gasta más datos.</li>
+    <li>La seguridad depende de la base de datos y no de la app. Esto se comprobó en las pruebas y también durante el desarrollo: una pantalla de la app parecía permitir borrar productos ajenos, pero la base lo bloqueaba (la app solo mostraba mal el resultado y ya se corrigió).</li>
+    <li>Área de mejora: el peso del JavaScript de la web y paginar el catálogo cuando crezca.</li>
+  </ul>
+  <div class="nota"><b>Pendiente (objetivo 4):</b> la prueba de usabilidad con estudiantes (tres tareas cronometradas y cuestionario SUS, descrita en <a href="https://github.com/SortMotion/MiGlobo/blob/main/docs/evaluacion.md" target="_blank" rel="noopener">docs/evaluacion.md</a>) no se aplicó antes de esta entrega, así que esta página no reporta resultados de usuarios.</div>
+</section>
+
+<section id="enlaces">
+  <h2><small>6</small>Enlaces</h2>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Repositorio</h4><p><a href="https://github.com/SortMotion/MiGlobo" target="_blank" rel="noopener">github.com/SortMotion/MiGlobo</a></p></div>
+    <div class="tarjeta"><h4>Despliegue (web)</h4><p><a href="https://miglobo.expo.app" target="_blank" rel="noopener">miglobo.expo.app</a></p></div>
+    <div class="tarjeta"><h4>APK para Android</h4><p><a href="https://github.com/SortMotion/MiGlobo/issues/54" target="_blank" rel="noopener">Issue #54 (liga de descarga)</a></p></div>
+    <div class="tarjeta"><h4>Tablero del proyecto</h4><p><a href="https://github.com/orgs/SortMotion/projects/3" target="_blank" rel="noopener">GitHub Projects</a> · <a href="https://github.com/SortMotion/MiGlobo/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noopener">Pull Requests</a></p></div>
+    <div class="tarjeta"><h4>Documentación</h4><p><a href="https://github.com/SortMotion/MiGlobo/blob/main/docs/arquitectura.md" target="_blank" rel="noopener">Arquitectura</a> · <a href="https://github.com/SortMotion/MiGlobo/blob/main/docs/requerimientos.md" target="_blank" rel="noopener">Requerimientos</a> · <a href="https://github.com/SortMotion/MiGlobo/blob/main/docs/planteamiento.md" target="_blank" rel="noopener">Planteamiento</a></p></div>
+  </div>
+</section>
+
+<section id="evidencias">
+  <h2><small>7</small>Evidencias del desarrollo</h2>
+
+  <div class="kpis">
+    <div class="kpi"><b>30</b><span>Pull Requests integrados</span></div>
+    <div class="kpi"><b>72</b><span>issues cerrados</span></div>
+    <div class="kpi"><b>66 / 75</b><span>ejecuciones de CI exitosas (lint y tipos)</span></div>
+    <div class="kpi"><b>6</b><span>migraciones de base de datos versionadas</span></div>
+  </div>
+
+  <h3>Capturas de la versión web publicada</h3>
+  <div class="capturas">
+    <figure><img src="img/inicio.png" alt="Pantalla de inicio con buscador, En el campus ahora y catálogo"><figcaption>Inicio: búsqueda, “En el campus ahora” y catálogo</figcaption></figure>
+    <figure><img src="img/mapa.png" alt="Plano de CUCEI con los 16 puntos de venta"><figcaption>Mapa: plano de CUCEI con los 16 puntos; en verde, quien hizo check-in</figcaption></figure>
+    <figure><img src="img/tienda.png" alt="Página de tienda con mini-mapa"><figcaption>Tienda: seguir, y mini-mapa con su punto habitual</figcaption></figure>
+  </div>
+
+  <h3>Historial de cambios</h3>
+  <ol class="linea">
+    <li><b>30 oct 2026 · Arranque</b><span>Estructura del repositorio, backlog y requerimientos.</span></li>
+    <li><b>29 nov · Replanteamiento y base de datos</b><span>PR #49: se enfoca el proyecto en el mercado de CUCEI. PR #70 y #71: esquema en Postgres con RLS y datos demo.</span></li>
+    <li><b>30 nov · Módulos principales</b><span>PR #72 a #83: base de la app, catálogo, detalle y apartados, tienda del vendedor y check-in, edición de productos, plano de CUCEI con OpenStreetMap, mapa, QR y branding.</span></li>
+    <li><b>30 nov · Funciones extra</b><span>PR #84 a #87: reseñas con estrellas, productos por encargo con fecha de entrega y métricas semanales.</span></li>
+    <li><b>1 dic · Notificaciones y primera vez</b><span>PR #88: notificaciones push. PR #93 y #94: bienvenida, consejos por pantalla y fotos de los productos demo.</span></li>
+    <li><b>1 dic · Pruebas y correcciones</b><span>PR #99 a #104: solo el dueño puede editar su producto, mini-mapa con el plano real, avisos visibles en la web, QR hacia la web publicada y permisos de la función de notificaciones.</span></li>
+  </ol>
+
+  <h3>Errores encontrados al probar y cómo se corrigieron</h3>
+  <div class="tabla"><table>
+    <tr><th>Qué se observó</th><th>Causa</th><th>Corrección</th></tr>
+    <tr><td>Parecía que cualquiera podía borrar productos ajenos</td><td>La base sí lo bloqueaba (0 filas), pero la app mostraba éxito</td><td>La app revisa las filas afectadas y manda al comprador a la página del producto (#99, #103)</td></tr>
+    <tr><td>La página de la tienda no mostraba el mapa</td><td>El mini-mapa no dibujaba el plano</td><td>Se reutilizó el plano de CUCEI del mapa principal (#100)</td></tr>
+    <tr><td>En la web, algunos botones no hacían nada</td><td><code>Alert.alert</code> no existe en navegador</td><td>Función <code>avisar()</code> que funciona en web y celular (#101)</td></tr>
+    <tr><td>No llegaban las notificaciones al vendedor</td><td>La función del servidor no tenía permiso sobre las tablas (error 500)</td><td>Migración con los permisos mínimos (#104)</td></tr>
+  </table></div>
+
+  <h3>Aportes por integrante (commits en <code>main</code>)</h3>
+  <div class="grafica"><div id="g-commits"></div></div>
+</section>
+
+</main>
+
+<footer>MiGlobo · CUCEI, Universidad de Guadalajara · Mediciones generadas con un script contra el sistema en producción. Plano: © colaboradores de OpenStreetMap.</footer>
+
+<script>
+const R = {"fecha":"2026-12-01T05:07:49.825Z","N":30,"datos":{"productos":27,"tiendas":9},"busqueda":[{"q":"brownie","A":{"n":30,"media":97,"mediana":93.7,"p95":128.6,"min":79.1,"max":153.2,"bytes":27542,"resultado":1},"B":{"n":30,"media":93.5,"mediana":79.6,"p95":118.1,"min":75.9,"max":439.7,"bytes":1094,"resultado":1}},{"q":"frappé","A":{"n":30,"media":83.4,"mediana":81.7,"p95":97.7,"min":73.6,"max":103.1,"bytes":27542,"resultado":2},"B":{"n":30,"media":82.5,"mediana":80.9,"p95":100.9,"min":74.5,"max":103,"bytes":1995,"resultado":2}},{"q":"arduino","A":{"n":30,"media":93.1,"mediana":85.2,"p95":151.2,"min":78.2,"max":173.8,"bytes":27542,"resultado":1},"B":{"n":30,"media":82.5,"mediana":80.2,"p95":93,"min":76.1,"max":126.7,"bytes":984,"resultado":1}}],"mapa":{"A":{"n":30,"media":1349.5,"mediana":1343.3,"p95":1473.7,"min":1258.2,"max":1557.4,"bytes":183,"resultado":1},"B":{"n":30,"media":82.9,"mediana":80.3,"p95":103.4,"min":74.9,"max":120,"bytes":153,"resultado":1}},"casos":[{"id":"S1","desc":"Visitante sin cuenta ve el catálogo","esperado":"Lo ve (RF-03)","obtenido":"HTTP 200 · 27 filas","paso":true},{"id":"S2","desc":"Visitante sin cuenta intenta cambiar un producto","esperado":"Bloqueado","obtenido":"HTTP 401","paso":true},{"id":"S3","desc":"Visitante sin cuenta intenta borrar un producto","esperado":"Bloqueado","obtenido":"HTTP 401","paso":true},{"id":"S4","desc":"Alumno intenta cambiar un producto de otra tienda","esperado":"0 filas cambiadas","obtenido":"HTTP 200 · 0 filas","paso":true},{"id":"S5","desc":"Alumno intenta borrar un producto de otra tienda","esperado":"0 filas borradas","obtenido":"HTTP 200 · 0 filas","paso":true},{"id":"S6","desc":"Dueño cambia su propio producto (sin alterar el valor)","esperado":"1 fila cambiada","obtenido":"HTTP 200 · 1 fila","paso":true},{"id":"S7","desc":"Visitante sin cuenta lee apartados","esperado":"Bloqueado","obtenido":"HTTP 401","paso":true},{"id":"S8","desc":"Visitante sin cuenta lee los tokens de notificación","esperado":"Bloqueado","obtenido":"HTTP 401","paso":true},{"id":"S9","desc":"Alumno lee los tokens de notificación","esperado":"Bloqueado","obtenido":"HTTP 403","paso":true},{"id":"S10","desc":"Visitante sin cuenta llama a apartar()","esperado":"Bloqueado","obtenido":"HTTP 401","paso":true},{"id":"S11","desc":"Alumno crea una tienda a nombre de otro usuario","esperado":"Bloqueado","obtenido":"HTTP 403","paso":true}],"web":{"html":{"n":30,"media":43.3,"mediana":24.8,"p95":36.7,"min":20.8,"max":548.7,"bytes":1448},"jsBytes":2073078,"jsArchivos":3}};
+const COMMITS = [["Adriel Ordaz", 19], ["Andy Plaza", 11], ["Diego Hernández", 7]];
+
+const CA = '#ea7a2f', CB = '#4338ca';
+const kb = (b) => (b / 1024).toFixed(1);
+const ms = (x) => x.toLocaleString('es-MX', { maximumFractionDigits: 1 });
+const $ = (id) => document.getElementById(id);
+
+// Barras horizontales agrupadas en SVG.
+function barras(el, grupos, series, unidad) {
+  const ancho = 640, alto = grupos.length * (series.length * 26 + 18) + 10, izq = 92, der = 70;
+  const max = Math.max(...grupos.flatMap((g) => g.valores));
+  let y = 8, s = '';
+  grupos.forEach((g) => {
+    s += `<text x="0" y="${y + series.length * 13 + 4}" font-size="13" font-weight="700" fill="#1f1d2b">${g.nombre}</text>`;
+    g.valores.forEach((v, i) => {
+      const w = Math.max(2, (v / max) * (ancho - izq - der));
+      s += `<rect x="${izq}" y="${y}" width="${w}" height="20" rx="4" fill="${series[i]}"/>`;
+      s += `<text x="${izq + w + 6}" y="${y + 15}" font-size="12.5" fill="#1f1d2b">${ms(v)} ${unidad}</text>`;
+      y += 26;
+    });
+    y += 18;
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${ancho} ${alto}" role="img">${s}</svg>`;
+}
+
+$('m-fecha').textContent = new Date(R.fecha).toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short', timeZone: 'America/Mexico_City' }) + ' (hora de Guadalajara)';
+$('m-n').textContent = `${R.N} mediciones por enfoque y por caso, más 1 de calentamiento`;
+$('m-datos').textContent = `${R.datos.productos} productos y ${R.datos.tiendas} tiendas (datos demo más cuentas de prueba)`;
+
+const pasaron = R.casos.filter((c) => c.paso).length;
+const vecesMapa = R.mapa.A.media / R.mapa.B.media;
+const bytesA = R.busqueda[0].A.bytes;
+const bytesBprom = R.busqueda.reduce((a, b) => a + b.B.bytes, 0) / R.busqueda.length;
+$('kpis').innerHTML = `
+  <div class="kpi"><b>${vecesMapa.toFixed(1)}×</b><span>más rápido el mapa con una consulta (B) que con 16 (A)</span></div>
+  <div class="kpi"><b>${(bytesA / bytesBprom).toFixed(0)}×</b><span>menos datos al buscar en el servidor (B) que en el celular (A)</span></div>
+  <div class="kpi"><b>${pasaron} / ${R.casos.length}</b><span>casos de seguridad superados</span></div>
+  <div class="kpi"><b>${ms(R.web.html.mediana)} ms</b><span>mediana de descarga del HTML de la web</span></div>`;
+
+barras($('g-busqueda-t'), R.busqueda.map((b) => ({ nombre: `“${b.q}”`, valores: [b.A.media, b.B.media] })), [CA, CB], 'ms');
+barras($('g-busqueda-b'), R.busqueda.map((b) => ({ nombre: `“${b.q}”`, valores: [+kb(b.A.bytes), +kb(b.B.bytes)] })), [CA, CB], 'KB');
+barras($('g-mapa'), [{ nombre: 'A · 16 consultas', valores: [R.mapa.A.media] }, { nombre: 'B · 1 consulta', valores: [R.mapa.B.media] }].map((g, i) => ({ ...g, valores: g.valores })), [CA], 'ms');
+// Colores distintos para A y B en la gráfica del mapa.
+document.querySelectorAll('#g-mapa rect')[1].setAttribute('fill', CB);
+document.querySelectorAll('#g-mapa text')[0].setAttribute('font-size', '11');
+document.querySelectorAll('#g-mapa text')[2].setAttribute('font-size', '11');
+
+const fila = (cols, th) => `<tr>${cols.map((c, i) => `<${th ? 'th' : 'td'}${i > 1 ? ' class="num"' : ''}>${c}</${th ? 'th' : 'td'}>`).join('')}</tr>`;
+$('t-busqueda').innerHTML = fila(['Búsqueda', 'Enfoque', 'Media (ms)', 'Mediana (ms)', 'p95 (ms)', 'Datos (KB)', 'Resultados'], true) +
+  R.busqueda.flatMap((b) => [
+    fila([`“${b.q}”`, '<span class="pill a">A</span> celular', ms(b.A.media), ms(b.A.mediana), ms(b.A.p95), kb(b.A.bytes), b.A.resultado]),
+    fila(['', '<span class="pill b">B</span> servidor', ms(b.B.media), ms(b.B.mediana), ms(b.B.p95), kb(b.B.bytes), b.B.resultado]),
+  ]).join('');
+$('t-mapa').innerHTML = fila(['Enfoque', 'Consultas', 'Media (ms)', 'Mediana (ms)', 'p95 (ms)', 'Mín – máx (ms)', 'Datos (bytes)'], true) +
+  fila(['<span class="pill a">A</span> una por punto', '16', ms(R.mapa.A.media), ms(R.mapa.A.mediana), ms(R.mapa.A.p95), `${ms(R.mapa.A.min)} – ${ms(R.mapa.A.max)}`, R.mapa.A.bytes]) +
+  fila(['<span class="pill b">B</span> una sola', '1', ms(R.mapa.B.media), ms(R.mapa.B.mediana), ms(R.mapa.B.p95), `${ms(R.mapa.B.min)} – ${ms(R.mapa.B.max)}`, R.mapa.B.bytes]);
+$('t-casos').innerHTML = '<tr><th>ID</th><th>Caso</th><th>Esperado</th><th>Obtenido</th><th>Resultado</th></tr>' +
+  R.casos.map((c) => `<tr><td>${c.id}</td><td>${c.desc}</td><td>${c.esperado}</td><td>${c.obtenido}</td><td class="${c.paso ? 'ok' : ''}">${c.paso ? '✓ Pasa' : '✗ Falla'}</td></tr>`).join('');
+$('t-web').innerHTML = '<tr><th>Medición</th><th class="num">Valor</th></tr>' +
+  `<tr><td>Descarga del HTML: media / mediana / p95</td><td class="num">${ms(R.web.html.media)} / ${ms(R.web.html.mediana)} / ${ms(R.web.html.p95)} ms</td></tr>` +
+  `<tr><td>Tamaño del HTML</td><td class="num">${kb(R.web.html.bytes)} KB</td></tr>` +
+  `<tr><td>JavaScript de la app (${R.web.jsArchivos} archivos)</td><td class="num">${(R.web.jsBytes / 1048576).toFixed(2)} MB</td></tr>`;
+
+const difMedia = R.busqueda.map((b) => b.A.media - b.B.media);
+$('c-busqueda').textContent = `Con ${R.datos.productos} productos, la latencia media de los dos enfoques quedó entre ${ms(Math.min(...R.busqueda.map((b) => b.B.media)))} y ${ms(Math.max(...R.busqueda.map((b) => b.A.media)))} ms; B fue entre ${ms(Math.min(...difMedia))} y ${ms(Math.max(...difMedia))} ms más rápido en promedio, una diferencia que el usuario no nota. En datos, A descarga siempre ${kb(bytesA)} KB (el catálogo completo) y B entre ${kb(Math.min(...R.busqueda.map((b) => b.B.bytes)))} y ${kb(Math.max(...R.busqueda.map((b) => b.B.bytes)))} KB, unas ${(bytesA / bytesBprom).toFixed(0)} veces menos. Además, en la app A descarga el catálogo una sola vez al abrir Inicio y después cada búsqueda es instantánea, mientras que B tendría que ir al servidor en cada búsqueda.`;
+$('c-mapa').textContent = `A tardó en promedio ${ms(R.mapa.A.media)} ms y B ${ms(R.mapa.B.media)} ms: B es ${vecesMapa.toFixed(1)} veces más rápido aunque los dos devuelven la misma información (${R.mapa.A.bytes} contra ${R.mapa.B.bytes} bytes). A hace 16 viajes de ida y vuelta, uno por punto, y cada uno cuesta unos 80 ms. Además, A crecería con cada punto nuevo del plano y B no.`;
+$('c-seguridad').textContent = `Pasaron ${pasaron} de ${R.casos.length} casos. Los visitantes sin cuenta pueden ver el catálogo pero no modificar nada; un alumno no puede cambiar ni borrar productos de otra tienda (la base responde con 0 filas afectadas), no puede leer los tokens de notificación ni crear tiendas a nombre de otro; y el dueño sí puede modificar lo suyo.`;
+$('c-web').textContent = `El HTML de la web pesa ${kb(R.web.html.bytes)} KB y se descarga en una mediana de ${ms(R.web.html.mediana)} ms (servido desde CDN), pero el JavaScript de la app pesa ${(R.web.jsBytes / 1048576).toFixed(2)} MB. Es el principal punto a mejorar para la primera carga en datos móviles; en el APK no aplica porque el código ya viene instalado.`;
+
+barras($('g-commits'), COMMITS.map(([n, c]) => ({ nombre: n.split(' ')[0], valores: [c] })), [CB], 'commits');
+</script>
+</body>
+</html>
